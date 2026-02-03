@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Determinantes: Conceitos e Cálculo</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Matrizes &gt; Conceito de Determinante
+        </div>
+
+        <h1>Determinantes: Conceito e Cálculo</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            O **Determinante** é um número real associado a toda matriz quadrada. Ele é fundamental para a resolução de sistemas lineares (Regra de Cramer) e para verificar a invertibilidade de uma matriz.
+        </p>
+        
+        <h2>1. Determinante de Ordem $2 \times 2$</h2>
+        
+        <p>
+            O determinante de uma matriz $2 \times 2$ é dado pela diferença entre o produto dos elementos da diagonal principal e o produto dos elementos da diagonal secundária.
+        </p>
+        
+        <h3>1.1. Fórmula</h3>
+        Seja $A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}$.
+        $$ \det(A) = a_{11}a_{22} - a_{12}a_{21} $$
+        
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Calcule o determinante de $A = \begin{pmatrix} 4 & 1 \\ 3 & 5 \end{pmatrix}$.
+            <p>Diagonal Principal: $4 \times 5 = 20$.</p>
+            <p>Diagonal Secundária: $1 \times 3 = 3$.</p>
+            $$\det(A) = 20 - 3 = 17$$
+        </div>
+
+
+        <h2>2. Determinante de Ordem $3 \times 3$ (Regra de Sarrus)</h2>
+
+        <p>
+            Para matrizes $3 \times 3$, o método mais comum é a **Regra de Sarrus**:
+        </p>
+        
+        <ol>
+            <li>
+                **Repetição:** Repete-se a primeira e a segunda colunas à direita da matriz.
+            </li>
+            <li>
+                **Soma dos Produtos Principais:** Somam-se os produtos dos elementos nas três diagonais principais (da esquerda superior para a direita inferior).
+            </li>
+            <li>
+                **Subtração dos Produtos Secundários:** Subtraem-se os produtos dos elementos nas três diagonais secundárias (da direita superior para a esquerda inferior).
+            </li>
+        </ol>
+        
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Matriz $A = \begin{pmatrix} 1 & 2 & 0 \\ 3 & 4 & 5 \\ 0 & 1 & 1 \end{pmatrix}$.
+            <p>Produtos Principais: $(1\cdot4\cdot1) + (2\cdot5\cdot0) + (0\cdot3\cdot1) = 4 + 0 + 0 = 4$</p>
+            <p>Produtos Secundários: $(0\cdot4\cdot0) + (1\cdot5\cdot1) + (2\cdot3\cdot1) = 0 + 5 + 6 = 11$</p>
+            $$\det(A) = 4 - 11 = -7$$
+        </div>
+
+
+        <h2>3. Determinantes de Ordem $n \ge 4$ (Teorema de Laplace)</h2>
+
+        <p>
+            Para matrizes de ordem 4 ou superior, utilizamos o **Teorema de Laplace**, que reduz o cálculo a determinantes de ordem inferior, utilizando os conceitos de Menor Complementar e Cofator.
+        </p>
+
+        <h3>3.1. Menor Complementar ($\text{M}_{ij}$)</h3>
+        <p>
+            O **Menor Complementar** de um elemento $a_{ij}$ é o determinante da submatriz obtida eliminando-se a linha $i$ e a coluna $j$ da matriz original.
+        </p>
+        
+        <h3>3.2. Cofator (ou Complemento Algébrico - $A_{ij}$)</h3>
+        <p>
+            O Cofator é o Menor Complementar multiplicado por um fator de sinal.
+            $$ A_{ij} = (-1)^{i+j} \cdot \text{M}_{ij} $$
+        </p>
+
+        <h3>3.3. Teorema de Laplace</h3>
+        <p>
+            O determinante de uma matriz $A$ é a soma dos produtos dos elementos de uma linha (ou coluna) pelos seus respectivos cofatores.
+        </p>
+        <p>
+            Para uma linha $i$:
+            $$ \det(A) = \sum_{j=1}^{n} a_{ij} \cdot A_{ij} = a_{i1}A_{i1} + a_{i2}A_{i2} + \dots + a_{in}A_{in} $$
+        </p>
+        <p>
+            **Dica:** Escolha sempre a linha ou coluna que tiver o maior número de zeros para simplificar os cálculos.
+        </p>
+
+
+        <h2>4. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Ordem 2)</h3>
+            <p>Calcule o determinante da matriz $A = \begin{pmatrix} 5 & -2 \\ 3 & 1 \end{pmatrix}$.</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="C">
+                <li data-option="A">A. 1</li>
+                <li data-option="B. -1}</li>
+                <li data-option="C">C. 11</li>
+                <li data-option="D">D. 12</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                $$\det(A) = (5 \cdot 1) - (-2 \cdot 3)$$
+                $$\det(A) = 5 - (-6) = 5 + 6 = 11$$
+                <p><strong>Resposta Correta: C. 11.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Matriz Singular)</h3>
+            <p>Para qual valor de $x$ a matriz $M = \begin{pmatrix} 2 & 4 \\ x & 6 \end{pmatrix}$ é singular (ou seja, seu determinante é zero)?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="B">
+                <li data-option="A">A. $x = 2$</li>
+                <li data-option="B">B. $x = 3$</li>
+                <li data-option="C">C. $x = 4$</li>
+                <li data-option="D">D. $x = 6$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Para ser singular, $\det(M) = 0$.</p>
+                $$ \det(M) = (2 \cdot 6) - (4 \cdot x) = 0 $$
+                $$ 12 - 4x = 0 $$
+                $$ 12 = 4x $$
+                $$ x = \frac{12}{4} = 3 $$
+                <p><strong>Resposta Correta: B. $x = 3$.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

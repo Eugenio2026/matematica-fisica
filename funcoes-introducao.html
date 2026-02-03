@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introdução às Funções - Matemática Descomplicada</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Funções e Sequências &gt; Introdução às Funções
+        </div>
+
+        <h1>Introdução às Funções</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Funções são o principal objeto de estudo do Cálculo e da Álgebra. Entenda o que é uma função e como determinar seus elementos fundamentais: domínio, contradomínio e imagem.
+        </p>
+
+        <h2>1. Conceito Fundamental de Função</h2>
+        
+        <p>
+            Uma **Função** $f$ é uma relação especial entre dois conjuntos não vazios, $A$ (domínio) e $B$ (contradomínio), na qual cada elemento de $A$ está associado a **um único** elemento de $B$.
+        </p>
+        
+        <h3>1.1. Notação</h3>
+        <p>
+            Uma função é denotada por:
+            $$f: A \to B$$
+            Lê-se: "função $f$ de $A$ em $B$".
+        </p>
+
+        <div class="example-block">
+            <strong>Regra Fundamental:</strong> Para que uma relação seja uma função, duas condições devem ser satisfeitas:
+            <ol>
+                <li>**Condição de Existência:** Todo elemento do domínio $A$ deve participar da relação.</li>
+                <li>**Condição de Unicidade:** Cada elemento de $A$ deve se relacionar com apenas um elemento de $B$.</li>
+            </ol>
+        </div>
+        
+        <h2>2. Domínio, Contradomínio e Imagem</h2>
+
+        <p>
+            Três conjuntos definem a estrutura de uma função $f: A \to B$:
+        </p>
+        
+        <h3>2.1. Domínio (D)</h3>
+        <p>
+            É o conjunto de partida $A$. Representa todos os valores de $x$ para os quais a função está definida.
+            $$D(f) = A$$
+        </p>
+
+        <h3>2.2. Contradomínio (CD)</h3>
+        <p>
+            É o conjunto de chegada $B$. Representa todos os valores que a função **pode** atingir.
+            $$CD(f) = B$$
+        </p>
+
+        <h3>2.3. Conjunto Imagem (Im)</h3>
+        <p>
+            É um subconjunto do Contradomínio, formado pelos elementos de $B$ que são, de fato, o resultado da função para algum elemento de $A$.
+            $$\text{Im}(f) = \{y \in B \mid y = f(x) \text{ para algum } x \in A\}$$
+            Sempre temos que $\text{Im}(f) \subset CD(f)$.
+        </p>
+        
+        
+
+        <h2>3. Domínio Máximo (Restrições)</h2>
+
+        <p>
+            Quando o domínio e o contradomínio não são explicitamente fornecidos (ex: $f(x) = \frac{1}{x}$), subentende-se que estamos trabalhando com o **domínio máximo** nos Reais ($\mathbb{R}$).
+        </p>
+        
+        <p>Duas restrições principais definem o Domínio Máximo de uma função real:</p>
+        <ol>
+            <li>**Denominador Não Nulo:** O denominador de uma fração não pode ser zero. Se $f(x) = \frac{g(x)}{h(x)}$, então $h(x) \neq 0$.</li>
+            <li>**Radicando Não Negativo (Índice Par):** O radicando de uma raiz com índice par deve ser maior ou igual a zero. Se $f(x) = \sqrt[n]{g(x)}$ e $n$ é par, então $g(x) \ge 0$.</li>
+        </ol>
+
+        <div class="example-block">
+            <strong>Exemplo de Domínio Máximo:</strong>
+            <p>Para $f(x) = \frac{2x}{x - 3}$, o denominador deve ser diferente de zero. Logo, $x - 3 \neq 0 \implies x \neq 3$.</p>
+            <p>O domínio é $D(f) = \{x \in \mathbb{R} \mid x \neq 3\}$.</p>
+        </div>
+
+
+        <h2>4. Gráfico de uma Função</h2>
+
+        <p>
+            O **Gráfico** de uma função $f: A \to B$ é o conjunto de todos os pares ordenados $(x, f(x))$ representados no plano cartesiano, onde $x \in A$.
+        </p>
+        
+        <h3>4.1. O Teste da Reta Vertical</h3>
+        <p>
+            Para verificar se um gráfico em um plano cartesiano representa uma função, aplica-se o **Teste da Reta Vertical**. Se qualquer reta vertical interceptar o gráfico em mais de um ponto, a relação **não** é uma função.
+        </p>
+        
+        
+
+        <h2>5. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos na identificação de funções e determinação do Domínio Máximo.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Domínio Máximo)</h3>
+            <p>O domínio máximo da função $f(x) = \sqrt{x - 5}$ no conjunto dos números reais é:</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="A">
+                <li data-option="A">A. $D = \{x \in \mathbb{R} \mid x \ge 5\}$</li>
+                <li data-option="B">B. $D = \{x \in \mathbb{R} \mid x > 5\}$</li>
+                <li data-option="C">C. $D = \{x \in \mathbb{R} \mid x \neq 5\}$</li>
+                <li data-option="D">D. $D = \mathbb{R}$</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Para a função $f(x) = \sqrt{x - 5}$ ser real, o radicando (o que está dentro da raiz de índice par) deve ser não negativo:</p>
+                $$x - 5 \ge 0$$
+                $$x \ge 5$$
+                <p>O domínio é, portanto, todos os números reais maiores ou iguais a 5.</p>
+                <p><strong>Resposta Correta: A. $D = \{x \in \mathbb{R} \mid x \ge 5\}$.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Definição de Função)</h3>
+            <p>Dentre as seguintes relações, qual delas **não** representa uma função de $\mathbb{R}$ em $\mathbb{R}$?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. $y = 3x + 1$</li>
+                <li data-option="B">B. $y = x^2$</li>
+                <li data-option="C">C. $x^2 + y^2 = 9$ (Círculo)</li>
+                <li data-option="D">D. $y = |x|$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>O círculo $x^2 + y^2 = 9$ (de raio 3, centrado na origem) falha no Teste da Reta Vertical. Por exemplo, para $x=0$, temos $y^2 = 9$, o que resulta em dois valores de $y$: $y=3$ e $y=-3$.</p>
+                <p>Como um único valor de $x$ (o 0) corresponde a dois valores de $y$, a Condição de Unicidade é violada, e a relação não é uma função.</p>
+                <p><strong>Resposta Correta: C. $x^2 + y^2 = 9$.</strong></p>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Números Complexos</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Complexos &gt; Números Complexos
+        </div>
+
+        <h1>Números Complexos</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            O conjunto dos Números Complexos ($\mathbb{C}$) foi criado para permitir a solução de equações quadráticas que resultam em raízes quadradas de números negativos.
+        </p>
+        
+        <h2>1. A Unidade Imaginária ($i$)</h2>
+        
+        <p>
+            Em $\mathbb{R}$, a equação $x^2 + 1 = 0$ não tem solução. Para resolver esse problema, definiu-se a **Unidade Imaginária ($i$)** como:
+        </p>
+        
+        $$ i = \sqrt{-1} $$
+        
+        <p>
+            A principal consequência dessa definição é:
+        </p>
+        $$ i^2 = -1 $$
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Resolvendo $\sqrt{-4}$.
+            $$\sqrt{-4} = \sqrt{4 \cdot (-1)} = \sqrt{4} \cdot \sqrt{-1} = 2i$$
+        </div>
+
+        <h3>1.1. Potências de $i$</h3>
+        <p>
+            As potências de $i$ são cíclicas, repetindo-se a cada 4 termos:
+        </p>
+        <ul>
+            <li>$i^0 = 1$</li>
+            <li>$i^1 = i$</li>
+            <li>$i^2 = -1$</li>
+            <li>$i^3 = -i$</li>
+            <li>$i^4 = 1$ (recomeça)</li>
+        </ul>
+        <p>
+            Para calcular $i^n$, basta dividir $n$ por 4 e usar o resto da divisão como o novo expoente.
+        </p>
+        
+        <h2>2. Forma Algébrica (z = a + bi)</h2>
+
+        <p>
+            Um número complexo $z$ é escrito na forma algébrica como a soma de uma parte real e uma parte imaginária.
+        </p>
+        
+        $$ z = a + bi $$
+        
+        Onde:
+        <ul>
+            <li>$a$: **Parte Real** ($\text{Re}(z)$).</li>
+            <li>$b$: **Parte Imaginária** ($\text{Im}(z)$).</li>
+        </ul>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> No número complexo $z = 3 - 5i$:
+            <p>Parte Real: $a = 3$</p>
+            <p>Parte Imaginária: $b = -5$</p>
+        </div>
+
+        <h3>2.1. Classificação</h3>
+        <p>
+            Os números complexos são classificados de acordo com suas partes real e imaginária:
+        </p>
+        <ul>
+            <li>**Número Real:** Se $b = 0$. Ex: $z = 7 + 0i = 7$. (O conjunto $\mathbb{R}$ está contido em $\mathbb{C}$).</li>
+            <li>**Número Imaginário Puro:** Se $a = 0$ e $b \neq 0$. Ex: $z = 0 + 4i = 4i$.</li>
+            <li>**Número Complexo:** Se $a \neq 0$ e $b \neq 0$. Ex: $z = 2 - i$.</li>
+        </ul>
+
+        <h2>3. Conceitos Adicionais</h2>
+
+        <h3>3.1. Igualdade de Números Complexos</h3>
+        <p>
+            Dois números complexos, $z_1 = a + bi$ e $z_2 = c + di$, são iguais se, e somente se, suas partes reais e imaginárias são iguais.
+            $$ z_1 = z_2 \iff a = c \quad \text{e} \quad b = d $$
+        </p>
+
+        <h3>3.2. Conjugado de um Número Complexo ($\bar{z}$)</h3>
+        <p>
+            O conjugado de um número complexo $z = a + bi$ é obtido trocando-se o sinal apenas da parte imaginária.
+        </p>
+        $$ z = a + bi \implies \bar{z} = a - bi $$
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Se $z = -1 + 2i$, então seu conjugado é $\bar{z} = -1 - 2i$.
+        </div>
+
+        <h2>4. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Unidade Imaginária)</h3>
+            <p>Qual é o valor de $i^{10}$?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="A">
+                <li data-option="A">A. -1</li>
+                <li data-option="B">B. 1</li>
+                <li data-option="C">C. i</li>
+                <li data-option="D">D. -i</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Devemos dividir o expoente (10) por 4 e usar o resto como novo expoente.</p>
+                $$ 10 \div 4 = 2 \text{ e resto } 2 $$
+                $$ i^{10} = i^2 = -1 $$
+                <p><strong>Resposta Correta: A. -1.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Igualdade)</h3>
+            <p>Seja $z_1 = 2x + 3i$ e $z_2 = 4 + (y-1)i$. Encontre $x$ e $y$ para que $z_1 = z_2$.</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. $x=2, y=3$</li>
+                <li data-option="B">B. $x=4, y=4$</li>
+                <li data-option="C">C. $x=2, y=4$</li>
+                <li data-option="D">D. $x=4, y=3$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Para $z_1 = z_2$, a parte real deve ser igual à parte real, e a parte imaginária deve ser igual à parte imaginária.</p>
+                <ul>
+                    <li>Parte Real: $2x = 4 \implies x = 2$</li>
+                    <li>Parte Imaginária: $3 = y - 1 \implies y = 4$</li>
+                </ul>
+                <p><strong>Resposta Correta: C. $x=2, y=4$.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

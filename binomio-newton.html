@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binômio de Newton</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Combinatória &gt; Binômio de Newton
+        </div>
+
+        <h1>O Binômio de Newton</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            O Binômio de Newton, ou Teorema Binomial, é uma fórmula que permite expandir potências de um binômio $(a+b)^n$ em uma soma. Os coeficientes dessa expansão são os números binomiais, calculados por combinações.
+        </p>
+        
+        <h2>1. Número Binomial e Triângulo de Pascal</h2>
+        
+        <h3>1.1. Número Binomial</h3>
+        <p>
+            O número binomial $\binom{n}{p}$ (lê-se "n sobre p") é o coeficiente de combinação simples que define o termo da expansão binomial. Ele é calculado pela fórmula:
+            $$ \binom{n}{p} = C_{n,p} = \frac{n!}{p!(n-p)!} $$
+            Onde $n$ é a potência do binômio e $p$ é o índice (posição) do termo.
+        </p>
+
+        <h3>1.2. Triângulo de Pascal (ou Triângulo de Tartaglia)</h3>
+        <p>
+            É uma representação geométrica dos números binomiais. Cada número é a soma dos dois números imediatamente acima (Relação de Stifel). As linhas do triângulo correspondem aos coeficientes da expansão de $(a+b)^n$.
+        </p>
+        
+        <div class="example-block">
+            <strong>Linha 4:</strong> Os coeficientes da expansão de $(a+b)^4$ são: 
+            $$ \binom{4}{0}, \binom{4}{1}, \binom{4}{2}, \binom{4}{3}, \binom{4}{4} \rightarrow 1, 4, 6, 4, 1 $$
+        </div>
+
+        <h2>2. Fórmula Geral da Expansão</h2>
+
+        <p>
+            O Teorema Binomial estabelece que a expansão de $(a+b)^n$ é dada por:
+        </p>
+        $$ (a+b)^n = \sum_{p=0}^{n} \binom{n}{p} a^{n-p} b^p $$
+        
+        <p>
+            **Observações Importantes:**
+            <ul>
+                <li>O número de termos da expansão é sempre **$n+1$**.</li>
+                <li>O expoente de $a$ começa em $n$ e decresce até 0.</li>
+                <li>O expoente de $b$ começa em 0 e cresce até $n$.</li>
+                <li>A soma dos expoentes de $a$ e $b$ em cada termo é sempre $n$.</li>
+            </ul>
+        </p>
+
+        <div class="example-block">
+            <strong>Exemplo de Expansão:</strong> Expanda $(x+2)^3$.
+            <p>Os coeficientes (linha 3 do Triângulo de Pascal) são $1, 3, 3, 1$.</p>
+            $$ (x+2)^3 = 1\cdot x^3 \cdot 2^0 + 3\cdot x^2 \cdot 2^1 + 3\cdot x^1 \cdot 2^2 + 1\cdot x^0 \cdot 2^3 $$
+            $$ (x+2)^3 = x^3 + 6x^2 + 12x + 8 $$
+        </div>
+
+        <h2>3. O Termo Geral da Expansão</h2>
+
+        <p>
+            Para encontrar um termo específico da expansão $(a+b)^n$ sem precisar expandir todo o binômio, usamos a fórmula do **Termo Geral ($T_{p+1}$)**, onde $p$ é o índice (começando em $p=0$ para o primeiro termo).
+        </p>
+        
+        $$ T_{p+1} = \binom{n}{p} a^{n-p} b^p $$
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Encontre o 3º termo da expansão de $(2x - 1)^5$.
+            <p>Aqui, $n=5$, $a=2x$, $b=-1$. Se é o 3º termo, então $p+1 = 3$, logo $p=2$.</p>
+            <p>Aplicando a fórmula do Termo Geral:</p>
+            $$ T_{2+1} = \binom{5}{2} (2x)^{5-2} (-1)^2 $$
+            $$ T_3 = 10 \cdot (2x)^3 \cdot 1 $$
+            $$ T_3 = 10 \cdot (8x^3) = 80x^3 $$
+            <p>O 3º termo da expansão é $80x^3$.</p>
+        </div>
+        
+        <h3>3.1. Termo Independente de $x$</h3>
+        <p>
+            O termo independente de $x$ é o termo em que o expoente de $x$ é zero. Para encontrá-lo, usa-se a fórmula do Termo Geral e iguala-se o expoente de $x$ a zero para descobrir o valor de $p$.
+        </p>
+
+        <h2>4. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Termo Específico)</h3>
+            <p>Qual é o coeficiente do 2º termo da expansão de $(x+5)^4$?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="D">
+                <li data-option="A">A. 4</li>
+                <li data-option="B">B. 5</li>
+                <li data-option="C">C. 16</li>
+                <li data-option="D">D. 20</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>O 2º termo significa $p+1=2$, logo $p=1$. Temos $n=4, a=x, b=5$.</p>
+                $$ T_2 = \binom{4}{1} x^{4-1} 5^1 $$
+                <p>O coeficiente é o produto de $\binom{4}{1}$ e $5^1$.</p>
+                $$ \binom{4}{1} = \frac{4!}{1!3!} = 4 $$
+                $$\text{Coeficiente} = 4 \times 5 = 20$$
+                <p>O termo é $20x^3$.</p>
+                <p><strong>Resposta Correta: D. 20.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Número de Termos)</h3>
+            <p>Quantos termos possui a expansão de $(2a^2 - 3b)^7$?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. 6</li>
+                <li data-option="B">B. 7</li>
+                <li data-option="C">C. 8</li>
+                <li data-option="D">D. 9</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>O número de termos em $(a+b)^n$ é sempre $n+1$.</p>
+                <p>Neste caso, $n=7$.</p>
+                $$\text{Número de Termos} = 7 + 1 = 8$$
+                <p><strong>Resposta Correta: C. 8.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

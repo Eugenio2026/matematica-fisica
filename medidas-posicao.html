@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medidas de Posição - Média, Mediana e Moda</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Estatística &gt; Medidas de Posição
+        </div>
+
+        <h1>Medidas de Posição (Tendência Central)</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            As Medidas de Posição indicam o valor central de um conjunto de dados. As mais importantes são a Média, a Mediana e a Moda.
+        </p>
+
+        <h2>1. Média Aritmética ($\bar{x}$)</h2>
+        
+        <p>
+            A Média (ou Média Aritmética) é a soma de todos os valores dividida pelo número total de valores. É a medida mais comum, mas é sensível a valores extremos (outliers).
+        </p>
+        
+        <h3>1.1. Fórmula (Dados Não Agrupados)</h3>
+        <p>
+            $$ \bar{x} = \frac{\sum_{i=1}^{n} x_i}{n} $$
+        </p>
+        
+        <h3>1.2. Média Ponderada (Dados Agrupados)</h3>
+        <p>
+            Quando os dados têm frequências ($\text{f}_i$), usamos a Média Ponderada (onde a frequência é o peso):
+            $$ \bar{x} = \frac{\sum_{i=1}^{k} x_i \cdot \text{f}_i}{\sum_{i=1}^{k} \text{f}_i} $$
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Calcule a média dos salários: R\$1000 (3 funcionários) e R\$2000 (2 funcionários).
+            $$\bar{x} = \frac{(1000 \cdot 3) + (2000 \cdot 2)}{3 + 2} = \frac{3000 + 4000}{5} = \frac{7000}{5} = \text{R\$} 1400$$
+        </div>
+
+
+        <h2>2. Mediana ($\text{Md}$)</h2>
+
+        <p>
+            A Mediana é o valor que se encontra exatamente no centro de um conjunto de dados ordenados, dividindo o conjunto em duas metades (50% dos dados acima e 50% abaixo).
+        </p>
+        
+        <h3>2.1. Cálculo da Mediana</h3>
+        <p>
+            O primeiro passo é sempre **ordenar** o conjunto de dados (Rol).
+        </p>
+        <ul>
+            <li>
+                <strong>Número Ímpar de Dados ($n$ ímpar):</strong> A mediana é o valor central na posição $\frac{n+1}{2}$.
+            </li>
+            <li>
+                <strong>Número Par de Dados ($n$ par):</strong> A mediana é a média aritmética dos dois valores centrais, nas posições $\frac{n}{2}$ e $\frac{n}{2} + 1$.
+            </li>
+        </ul>
+        
+        <div class="example-block">
+            <strong>Exemplo 1 ($n$ ímpar):</strong> Conjunto: $\{10, 20, 50, 40, 30\}$.
+            <p>Rol: $\{10, 20, \mathbf{30}, 40, 50\}$. Posição: $\frac{5+1}{2} = 3$.</p>
+            $$\text{Md} = 30$$
+            
+            <strong>Exemplo 2 ($n$ par):</strong> Conjunto: $\{5, 10, 20, 30, 40, 50\}$.
+            <p>Valores centrais (3º e 4º): $20$ e $30$.</p>
+            $$\text{Md} = \frac{20 + 30}{2} = 25$$
+        </div>
+        
+        <p>
+            A Mediana é a medida de posição mais robusta a **outliers**, sendo preferível à Média em distribuições assimétricas (como salários ou preços de imóveis).
+        </p>
+
+        <h2>3. Moda ($\text{Mo}$)</h2>
+
+        <p>
+            A Moda é o valor que ocorre com **maior frequência** em um conjunto de dados.
+        </p>
+        
+        <ul>
+            <li>
+                Um conjunto pode ter uma moda (unimodal), duas modas (bimodal) ou mais modas (multimodal).
+            </li>
+            <li>
+                Um conjunto onde todos os valores ocorrem com a mesma frequência é chamado de **amodal** (não tem moda).
+            </li>
+        </ul>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Conjunto de cores de carros vendidos: $\{$Vermelho, Prata, Preto, **Prata**, Branco, **Prata**$\}$.
+            <p>O valor que mais se repete é "Prata".</p>
+            $$\text{Mo} = \text{Prata}$$
+            <p style="margin-top: 10px;">A Moda é a única medida de tendência central que pode ser utilizada para variáveis **qualitativas** (não numéricas).</p>
+        </div>
+
+
+        <h2>4. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos nas Medidas de Posição.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Média e Mediana)</h3>
+            <p>Calcule a Média e a Mediana para o conjunto de dados de idades: $\{20, 25, 25, 30, 50\}$.</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="C">
+                <li data-option="A">A. Média: 28; Mediana: 25</li>
+                <li data-option="B">B. Média: 30; Mediana: 30</li>
+                <li data-option="C">C. Média: 30; Mediana: 25</li>
+                <li data-option="D">D. Média: 28; Mediana: 30</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p><strong>Média ($\bar{x}$):</strong></p>
+                $$\bar{x} = \frac{20 + 25 + 25 + 30 + 50}{5} = \frac{150}{5} = 30$$
+                <p><strong>Mediana ($\text{Md}$):</strong></p>
+                <p>O conjunto já está ordenado (Rol): $\{20, 25, 25, 30, 50\}$.</p>
+                <p>Como $n=5$ (ímpar), a posição central é $\frac{5+1}{2} = 3^\text{a}$ posição.</p>
+                <p>O valor na 3ª posição é $25$.</p>
+                $$\text{Md} = 25$$
+                <p><strong>Resposta Correta: C. Média: 30; Mediana: 25.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Moda e Robustez)</h3>
+            <p>Em um estudo sobre o tempo (em minutos) que clientes esperam em uma fila: $\{3, 5, 5, 8, 8, 8, 10, 15\}$. Qual é a Moda, e qual medida de posição seria mais afetada se o último cliente tivesse esperado 100 minutos?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="A">
+                <li data-option="A">A. Moda: 8; Média</li>
+                <li data-option="B">B. Moda: 8; Mediana</li>
+                <li data-option="C">C. Moda: 5 e 8; Mediana</li>
+                <li data-option="D">D. Moda: 15; Média</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p><strong>Moda ($\text{Mo}$):</strong> O valor $8$ se repete 3 vezes, que é a maior frequência.</p>
+                $$\text{Mo} = 8$$
+                <p><strong>Robustez:</strong> O valor extremo ($100$ minutos, um outlier) afetaria a Média drasticamente, pois a Média utiliza todos os valores no cálculo. A Mediana, por depender apenas dos valores centrais, seria pouco afetada.</p>
+                <p><strong>Resposta Correta: A. Moda: 8; Média.</strong></p>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

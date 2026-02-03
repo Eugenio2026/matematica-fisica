@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conjuntos: Conceitos Fundamentais</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Álgebra &gt; Conceitos de Conjuntos
+        </div>
+
+        <h1>Teoria de Conjuntos: Conceitos Fundamentais</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            A Teoria de Conjuntos é o ramo da matemática que estuda coleções de elementos, sendo a base para grande parte da matemática moderna.
+        </p>
+
+        <h2>1. Definições Básicas</h2>
+        
+        <h3>1.1. Conjunto e Elemento</h3>
+        <ul>
+            <li>
+                <strong>Conjunto:</strong> É uma coleção de objetos bem definidos. Geralmente é denotado por letras maiúsculas (A, B, C...).
+            </li>
+            <li>
+                <strong>Elemento:</strong> Cada objeto que pertence ao conjunto.
+            </li>
+        </ul>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> O conjunto $A$ dos números pares entre 1 e 10.
+            <p>$A = \{2, 4, 6, 8, 10\}$</p>
+            <p>O número 4 é um elemento de $A$.</p>
+        </div>
+        
+        <h3>1.2. Representação de Conjuntos</h3>
+        <p>
+            Um conjunto pode ser representado de três maneiras principais:
+        </p>
+        <ol>
+            <li>
+                <strong>Enumeração (Extensão):</strong> Listando todos os seus elementos. Exemplo: $B = \{a, e, i, o, u\}$.
+            </li>
+            <li>
+                <strong>Propriedade Característica (Compreensão):</strong> Descrevendo a propriedade que seus elementos devem satisfazer.
+                <p>Exemplo: $B = \{x \mid x \text{ é uma vogal}\}$ (Lê-se: $B$ é o conjunto de $x$ tal que $x$ é uma vogal).</p>
+            </li>
+            <li>
+                <strong>Diagrama de Venn-Euler:</strong> Representação gráfica que utiliza uma linha fechada para delimitar os elementos.
+            </li>
+        </ol>
+        
+
+        <h2>2. Relações entre Elemento e Conjunto</h2>
+
+        <p>
+            A relação fundamental entre um elemento e um conjunto é a de **pertinência**.
+        </p>
+        
+        <h3>2.1. Pertinência ($\in$ e $\notin$)</h3>
+        <ul>
+            <li>
+                O símbolo **$\in$** significa "pertence a". (Exemplo: $4 \in A$)
+            </li>
+            <li>
+                O símbolo **$\notin$** significa "não pertence a". (Exemplo: $5 \notin A$)
+            </li>
+        </ul>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Se $C = \{1, 3, 5\}$.
+            <p>$1 \in C$ e $2 \notin C$.</p>
+        </div>
+
+
+        <h2>3. Conjuntos Especiais</h2>
+
+        <h3>3.1. Conjunto Vazio ($\emptyset$ ou $\{\}$)</h3>
+        <p>
+            É o conjunto que não possui nenhum elemento.
+        </p>
+        
+        <div class="example-block">
+            Exemplo: O conjunto dos números ímpares divisíveis por 2 é vazio.
+        </div>
+        
+        <h3>3.2. Conjunto Unitário</h3>
+        <p>
+            É o conjunto que possui apenas um elemento. Exemplo: $D = \{0\}$.
+        </p>
+
+        <h3>3.3. Conjunto Universo ($\text{U}$)</h3>
+        <p>
+            É o conjunto que contém todos os elementos de interesse para um determinado estudo ou problema.
+        </p>
+
+
+        <h2>4. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos sobre as definições de conjuntos.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Representação)</h3>
+            <p>Qual das seguintes opções representa o conjunto $A = \{x \mid x \text{ é um número primo menor que } 10\}$ na forma de enumeração?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="C">
+                <li data-option="A">A. $A = \{1, 3, 5, 7, 9\}$</li>
+                <li data-option="B">B. $A = \{2, 4, 6, 8\}$</li>
+                <li data-option="C">C. $A = \{2, 3, 5, 7\}$</li>
+                <li data-option="D">D. $A = \{1, 2, 3, 5, 7\}$</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Números primos são aqueles divisíveis apenas por 1 e por si mesmos. O número 1 não é primo.</p>
+                <p>Primos menores que 10: 2, 3, 5, 7.</p>
+                <p><strong>Resposta Correta: C. $A = \{2, 3, 5, 7\}$.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Pertinência)</h3>
+            <p>Dado o conjunto $M = \{a, \{b\}, c\}$, qual das afirmações está incorreta?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="D">
+                <li data-option="A">A. $a \in M$</li>
+                <li data-option="B">B. $\{b\} \in M$</li>
+                <li data-option="C">C. $c \in M$</li>
+                <li data-option="D">D. $b \in M$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Os elementos de $M$ são $a$, o conjunto $\{b\}$ e $c$.</p>
+                <ul>
+                    <li>A, B e C estão corretas, pois $a$, $\{b\}$ e $c$ são elementos diretos de $M$.</li>
+                    <li>D está incorreta. O elemento $b$ não está em $M$. O que está em $M$ é o conjunto contendo $b$, ou seja, $\{b\}$.</li>
+                </ul>
+                <p><strong>Resposta Correta: D. $b \in M$.</strong></p>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

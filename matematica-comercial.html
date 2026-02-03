@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática Comercial - Porcentagem, Lucro e Prejuízo</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Matemática Aplicada &gt; Matemática Comercial
+        </div>
+
+        <h1>Matemática Comercial</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Estuda os cálculos utilizados em transações comerciais, focando principalmente em porcentagens, lucro, prejuízo e descontos.
+        </p>
+
+        <h2>1. Porcentagem ($\%$)</h2>
+        
+        <p>
+            Porcentagem é uma razão de base 100, utilizada para expressar uma parte de um todo.
+        </p>
+        
+        <h3>1.1. Conversão</h3>
+        <ul>
+            <li>**Notação:** $p\%$</li>
+            <li>**Forma Fracionária:** $\frac{p}{100}$</li>
+            <li>**Forma Decimal:** $\frac{p}{100}$ (resultado da divisão)</li>
+        </ul>
+        <div class="example-block">
+            <strong>Exemplo:</strong> $25\%$ equivale a $\frac{25}{100}$ ou $0,25$.
+        </div>
+        
+        <h3>1.2. Fator Multiplicativo ($\text{FM}$)</h3>
+        <p>
+            O Fator Multiplicativo é o valor decimal que, quando multiplicado pelo valor inicial, resulta diretamente no valor final após um acréscimo ou decréscimo percentual.
+        </p>
+        
+        <ul>
+            <li>**Acréscimo (Aumento de $i\%$):** $\text{FM} = 1 + i$ (onde $i$ está na forma decimal).</li>
+            <li>**Decréscimo (Desconto de $i\%$):** $\text{FM} = 1 - i$ (onde $i$ está na forma decimal).</li>
+        </ul>
+        
+        <h2>2. Acréscimos e Descontos Sucessivos</h2>
+
+        <p>
+            Quando ocorrem vários aumentos ou descontos em sequência sobre um mesmo valor, o resultado final é obtido pela multiplicação dos Fatores Multiplicativos.
+        </p>
+        
+        <h3>2.1. Fator Multiplicativo Total</h3>
+        $$ \text{FM}_{\text{Total}} = \text{FM}_1 \cdot \text{FM}_2 \cdot \text{FM}_3 \cdot \dots $$
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Um produto sofre um aumento de $20\%$ e, em seguida, um desconto de $10\%$.
+            <p>FM do aumento: $1 + 0,20 = 1,20$</p>
+            <p>FM do desconto: $1 - 0,10 = 0,90$</p>
+            <p>FM Total: $1,20 \cdot 0,90 = 1,08$</p>
+            <p>O resultado final é um acréscimo de $8\%$ sobre o valor inicial.</p>
+        </div>
+        
+        <h2>3. Lucro e Prejuízo</h2>
+
+        <p>
+            Em transações comerciais, o preço de venda ($V$) é determinado em relação ao preço de custo ($C$).
+        </p>
+        
+        <h3>3.1. Conceitos Chave</h3>
+        <ul>
+            <li>**Lucro:** $L = V - C \quad (\text{Se } V > C)$</li>
+            <li>**Prejuízo:** $P = C - V \quad (\text{Se } C > V)$</li>
+        </ul>
+        
+        <h3>3.2. Lucro sobre o Custo vs. Lucro sobre a Venda</h3>
+        <p>O lucro pode ser calculado como uma porcentagem do custo ou uma porcentagem da venda. Esta distinção é crucial.</p>
+        
+        $$ V = C + L \quad \text{ou} \quad V = C \cdot (1 + \% \text{ Lucro sobre o Custo}) $$
+        
+        
+
+        <h2>4. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos em Porcentagem e Fatores Multiplicativos.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Acréscimos Sucessivos)</h3>
+            <p>Um produto que custava R$ 100,00 sofreu um aumento de $15\%$ e, em seguida, outro aumento de $10\%$ sobre o novo preço. Qual é o preço final do produto?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="D">
+                <li data-option="A">A. R$ 125,00</li>
+                <li data-option="B">B. R$ 126,00</li>
+                <li data-option="C">C. R$ 126,50</li>
+                <li data-option="D">D. R$ 126,50</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>FM1 (Aumento 15%): $1 + 0,15 = 1,15$</p>
+                <p>FM2 (Aumento 10%): $1 + 0,10 = 1,10$</p>
+                <p>FM Total: $1,15 \cdot 1,10 = 1,265$</p>
+                <p>Preço Final: $R\$ 100,00 \cdot 1,265 = R\$ 126,50$</p>
+                <p>O aumento total foi de $26,5\%$.</p>
+                <p><strong>Resposta Correta: D. R$ 126,50.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Lucro sobre a Venda)</h3>
+            <p>Um comerciante deseja vender um produto que lhe custou R$ 80,00 com um lucro de $20\%$ sobre o preço de venda. Qual deve ser o preço de venda?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="B">
+                <li data-option="A">A. R$ 96,00</li>
+                <li data-option="B">B. R$ 100,00</li>
+                <li data-option="C">C. R$ 104,00</li>
+                <li data-option="D">D. R$ 108,00</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Relação: $V = C + L$. Lucro ($L$) é $20\%$ da Venda ($V$).</p>
+                $$L = 0,20 \cdot V$$
+                <p>Substituindo na relação de venda, com $C = R\$ 80,00$:</p>
+                $$V = 80 + 0,20V$$
+                $$V - 0,20V = 80$$
+                $$0,80V = 80$$
+                $$V = \frac{80}{0,80} = 100$$
+                <p>O preço de venda deve ser R$ 100,00.</p>
+                <p><strong>Resposta Correta: B. R$ 100,00.</strong></p>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

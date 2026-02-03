@@ -1,0 +1,286 @@
+        <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progressão Geométrica (PG) - Matemática Descomplicada</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Funções e Sequências &gt; Progressão Geométrica
+        </div>
+
+        <h1>Progressão Geométrica (PG)</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Uma Progressão Geométrica (PG) é uma sequência numérica onde cada termo, a partir do segundo, é o produto do anterior por uma constante, chamada de razão.
+        </p>
+
+        <h2>1. Definição e Razão ($\text{q}$)</h2>
+        
+        <p>
+            Uma sequência $(a_1, a_2, a_3, \dots)$ é uma PG se a razão entre dois termos consecutivos é sempre a mesma:
+            $$\frac{a_n}{a_{n-1}} = \text{q}$$
+            Onde $\mathbf{q}$ é a **razão** da PG, com $q \neq 0$.
+        </p>
+        
+        <p>
+            Exemplo: A sequência $(3, 6, 12, 24, \dots)$ é uma PG.
+            $$\text{Razão } \text{q} = 6 / 3 = 2$$
+            $$(3, \underbrace{\times 2}_{6}, \underbrace{\times 2}_{12}, \underbrace{\times 2}_{24}, \dots)$$
+        </p>
+
+        <h3>1.1. Classificação da PG</h3>
+        <ul>
+            <li>**PG Crescente:** Se $a_1 > 0$ e $q > 1$, ou se $a_1 < 0$ e $0 < q < 1$.</li>
+            <li>**PG Decrescente:** Se $a_1 > 0$ e $0 < q < 1$, ou se $a_1 < 0$ e $q > 1$.</li>
+            <li>**PG Alternada (Oscilante):** Se $q < 0$. Os sinais dos termos se alternam. Ex: $(2, -4, 8, -16, \dots)$ com $q = -2$.</li>
+            <li>**PG Constante:** Se $q = 1$. Ex: $(5, 5, 5, \dots)$</li>
+        </ul>
+        
+        <h2>2. Termo Geral de uma PG</h2>
+
+        <p>
+            A fórmula do **Termo Geral** permite calcular qualquer termo $a_n$ de uma PG conhecendo o primeiro termo $a_1$ e a razão $q$.
+        </p>
+        
+        <h3>2.1. Fórmula</h3>
+        <p>
+            $$a_n = a_1 \cdot q^{n-1}$$
+        </p>
+        <p>
+            Onde:
+            <ul>
+                <li>$a_n$: Termo na posição $n$.</li>
+                <li>$a_1$: Primeiro termo.</li>
+                <li>$n$: Posição do termo.</li>
+                <li>$q$: Razão da PG.</li>
+            </ul>
+        </p>
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Calcule o 5º termo da PG $(4, 8, 16, \dots)$.
+            <p>Temos $a_1 = 4$ e $q = 8 / 4 = 2$. Queremos $a_{5}$.</p>
+            $$a_{5} = a_1 \cdot q^{5-1}$$
+            $$a_{5} = 4 \cdot 2^{4}$$
+            $$a_{5} = 4 \cdot 16 = 64$$
+        </div>
+        
+        <h2>3. Soma dos $n$ Primeiros Termos ($S_n$)</h2>
+
+        <p>
+            A soma $S_n$ dos $n$ primeiros termos de uma PG (com $q \neq 1$) é dada por:
+            $$S_n = \frac{a_1(q^n - 1)}{q - 1}$$
+        </p>
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Calcule a soma dos 5 primeiros termos da PG $(4, 8, 16, 32, 64)$
+            <p>Temos $a_1 = 4$, $q = 2$, $n = 5$.</p>
+            $$S_{5} = \frac{4(2^5 - 1)}{2 - 1}$$
+            $$S_{5} = \frac{4(32 - 1)}{1}$$
+            $$S_{5} = 4 \cdot 31 = 124$$
+            <p>Verificação: $4+8+16+32+64 = 124$.</p>
+        </div>
+        
+        <h2>4. Soma de Termos Infinitos ($S_\infty$)</h2>
+
+        <p>
+            A soma de uma PG infinita só é convergente (ou seja, existe) se a razão $q$ tiver um valor absoluto menor que 1.
+        </p>
+        
+        <h3>4.1. Condição de Convergência</h3>
+        <p>
+            A soma infinita $S_\infty$ existe se e somente se:
+            $$|q| < 1 \text{ (ou } -1 < q < 1)$$
+        </p>
+        
+        <h3>4.2. Fórmula da Soma Infinita</h3>
+        <p>
+            $$S_\infty = \frac{a_1}{1 - q}$$
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Calcule a soma infinita da PG $\left(1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots\right)$.
+            <p>Temos $a_1 = 1$ e $q = \frac{1}{2}$. Como $|1/2| < 1$, a soma converge.</p>
+            $$S_{\infty} = \frac{1}{1 - 1/2}$$
+            $$S_{\infty} = \frac{1}{1/2} = 2$$
+        </div>
+
+
+        <h2>5. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos sobre o termo geral e a soma de Progressões Geométricas.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Termo Geral)</h3>
+            <p>Qual é o 6º termo da Progressão Geométrica $(2, 6, 18, \dots)$?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="D">
+                <li data-option="A">A. 162</li>
+                <li data-option="B">B. 243</li>
+                <li data-option="C">C. 324</li>
+                <li data-option="D">D. 486</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Dados: $a_1 = 2$, $q = 6 / 2 = 3$, $n = 6$.</p>
+                <p>Fórmula: $a_n = a_1 \cdot q^{n-1}$</p>
+                $$a_{6} = 2 \cdot 3^{6 - 1}$$
+                $$a_{6} = 2 \cdot 3^{5}$$
+                $$a_{6} = 2 \cdot 243 = 486$$
+                <p><strong>Resposta Correta: D. 486.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Soma Infinita)</h3>
+            <p>Qual é a soma dos termos da PG infinita $\left(10, 5, \frac{5}{2}, \frac{5}{4}, \dots\right)$?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. 15</li>
+                <li data-option="B">B. 18</li>
+                <li data-option="C">C. 20</li>
+                <li data-option="D">D. 25</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Dados: $a_1 = 10$. Razão $q = 5 / 10 = 1/2$.</p>
+                <p>Fórmula da Soma Infinita (válida, pois $|1/2| < 1$): $$S_{\infty} = \frac{a_1}{1 - q}$$</p>
+                $$S_{\infty} = \frac{10}{1 - 1/2}$$
+                $$S_{\infty} = \frac{10}{1/2}$$
+                $$S_{\infty} = 10 \cdot 2 = 20$$
+                <p><strong>Resposta Correta: C. 20.</strong></p>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

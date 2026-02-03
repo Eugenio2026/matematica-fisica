@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explicação detalhada sobre a derivada de uma função em um ponto, com exemplos e questões resolvidas.">
+  <title>Derivada de uma Função em um Ponto - Matemática Descomplicada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- MathJax para renderizar equações -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+  <style>
+    /* RESET BÁSICO - Mesmo do index */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #eef4fb; 
+      background-image: linear-gradient(180deg, #f0f4f8 0%, #e8f0f8 100%);
+      color: #333333;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER FIXO - Mesmo do index */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+      padding: 1rem 0;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2em;
+      margin: 0;
+      color: #212121;
+    }
+
+    header nav a {
+      margin: 0 1.2rem;
+      color: #3871c5;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    header nav a:hover {
+      color: #f6b352;
+    }
+
+    /* CONTAINER PRINCIPAL - Adaptado para subpágina */
+    .main-container {
+      max-width: 1600px; 
+      margin: 0 auto;
+      padding: 7rem 2rem 4rem; /* Espaço para header */
+      flex: 1;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.1em;
+      color: #3871c5;
+      border-bottom: 4px solid #3871c5;
+      padding-bottom: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    h3 {
+      font-size: 1.6em;
+      color: #3871c5;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+    }
+
+    .math-equation {
+      text-align: center;
+      margin: 1.5rem 0;
+      font-size: 1.2em;
+    }
+
+    .example {
+      background: #eaf3ff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+      border: 1px solid #cce0ff;
+    }
+
+    .breadcrumb {
+      margin-bottom: 2rem;
+      font-size: 1em;
+    }
+
+    .breadcrumb a {
+      color: #3871c5;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: #f6b352;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+      padding: 2.5rem;
+      text-align: center;
+      color: #777777;
+      margin-top: auto;
+      font-size: 1em;
+    }
+
+    @media (max-width: 768px) {
+      .card { padding: 2rem; }
+      .main-container { padding: 6rem 1rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Matemática Descomplicada</h1>
+      <nav>
+        <a href="index.html#fundamentos">Fundamentos</a>
+        <a href="index.html#funcoes">Funções</a>
+        <a href="index.html#financeira">Financeira</a>
+        <a href="index.html#matrizes">Matrizes</a>
+        <a href="index.html#polinomios">Polinômios</a>
+        <a href="index.html#geometria-plana">Geometria Plana</a>
+        <a href="index.html#geometria-analitica">Geometria Analítica</a>
+        <a href="index.html#geometria-espacial">Geometria Espacial</a>
+        <a href="index.html#calculo">Cálculo</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="card fade-in">
+      <div class="breadcrumb">
+        <a href="index.html">Início</a> > <a href="index.html#calculo">Cálculo Diferencial e Integral</a> > Derivada de uma Função em um Ponto
+      </div>
+
+      <h2>Derivada de uma Função em um Ponto</h2>
+
+      <p>A derivada de uma função em um ponto representa a taxa de variação instantânea da função nesse ponto. Ela é fundamental no cálculo diferencial e pode ser interpretada geometricamente como a inclinação da reta tangente à curva da função no ponto dado.</p>
+
+      <h3>Definição Formal</h3>
+      <p>A derivada de uma função \( f(x) \) no ponto \( x = a \) é definida como o limite:</p>
+      <div class="math-equation">
+        \[ f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h} \]
+      </div>
+      <p>Desde que esse limite exista. Aqui, \( h \) é uma pequena variação em \( x \).</p>
+
+      <h3>Exemplo 1</h3>
+      <div class="example">
+        <p>Considere a função \( f(x) = x^2 \). Calcule a derivada em \( x = 2 \).</p>
+        <p>Solução:</p>
+        \[ f'(2) = \lim_{h \to 0} \frac{(2 + h)^2 - 2^2}{h} = \lim_{h \to 0} \frac{4 + 4h + h^2 - 4}{h} = \lim_{h \to 0} (4 + h) = 4 \]
+        <p>Portanto, a inclinação da tangente em \( x = 2 \) é 4.</p>
+      </div>
+
+      <h3>Exemplo 2</h3>
+      <div class="example">
+        <p>Para \( f(x) = \sqrt{x} \), encontre \( f'(4) \).</p>
+        <p>Solução:</p>
+        \[ f'(4) = \lim_{h \to 0} \frac{\sqrt{4 + h} - \sqrt{4}}{h} = \lim_{h \to 0} \frac{\sqrt{4 + h} - 2}{h} \]
+        <p>Multiplicando numerador e denominador por \( \sqrt{4 + h} + 2 \):</p>
+        \[ = \lim_{h \to 0} \frac{(4 + h) - 4}{h (\sqrt{4 + h} + 2)} = \lim_{h \to 0} \frac{h}{h (\sqrt{4 + h} + 2)} = \lim_{h \to 0} \frac{1}{\sqrt{4 + h} + 2} = \frac{1}{4} \]
+      </div>
+
+      <h3>Questões Resolvidas</h3>
+      <p>Questão 1: Calcule a derivada de \( f(x) = 3x + 1 \) em \( x = 0 \). (Resposta: 3)</p>
+      <p>Questão 2: Para \( f(x) = \frac{1}{x} \), encontre \( f'(1) \). (Resposta: -1)</p>
+      <!-- Adicione mais questões ou links para exercícios aqui -->
+
+      <a href="regras-derivacao.html" class="topic-link" style="display: inline-block; margin-top: 2rem;"><i class="fas fa-arrow-right topic-icon"></i>Próximo: Regras de Derivação</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Matemática Descomplicada • Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

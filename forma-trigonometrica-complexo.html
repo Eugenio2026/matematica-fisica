@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forma Trigonométrica de um Número Complexo</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Complexos &gt; Forma Trigonométrica
+        </div>
+
+        <h1>Forma Trigonométrica de um Número Complexo</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            A forma trigonométrica (ou polar) de um número complexo $z$ facilita operações como a multiplicação, divisão e, principalmente, a potenciação e radiciação.
+        </p>
+        
+        <h2>1. A Forma Trigonométrica (Polar)</h2>
+        
+        <p>
+            Um número complexo $z = a + bi$ é expresso em sua forma trigonométrica utilizando seu módulo ($\rho$) e seu argumento ($\theta$).
+        </p>
+        
+        $$ z = \rho (\cos \theta + i \sin \theta) $$
+        
+        Onde:
+        <ul>
+            <li>$\rho = |z| = \sqrt{a^2 + b^2}$ (Módulo)</li>
+            <li>$\cos \theta = \frac{a}{\rho}$ e $\sin \theta = \frac{b}{\rho}$ (Argumento)</li>
+        </ul>
+        
+        
+        <div class="example-block">
+            <strong>Exemplo de Conversão:</strong> Converta $z = 1 + \sqrt{3}i$ para a forma trigonométrica.
+            <ol>
+                <li>**Módulo ($\rho$):** $$ \rho = \sqrt{1^2 + (\sqrt{3})^2} = \sqrt{1 + 3} = \sqrt{4} = 2 $$</li>
+                <li>**Argumento ($\theta$):**
+                    $$ \cos \theta = \frac{1}{2} \quad \text{e} \quad \sin \theta = \frac{\sqrt{3}}{2} $$
+                    O ângulo que satisfaz essas condições no 1º quadrante é $\theta = 60^\circ$ ou $\frac{\pi}{3}$.</li>
+            </ol>
+            <p>**Forma Trigonométrica:** $z = 2 \left( \cos \frac{\pi}{3} + i \sin \frac{\pi}{3} \right)$.</p>
+        </div>
+
+
+        <h2>2. Fórmulas de Moivre</h2>
+
+        <p>
+            As operações de multiplicação, divisão e potenciação na forma trigonométrica são simplificadas pelas Fórmulas de Moivre. Sejam $z_1 = \rho_1 (\cos \theta_1 + i \sin \theta_1)$ e $z_2 = \rho_2 (\cos \theta_2 + i \sin \theta_2)$.
+        </p>
+
+        <h3>2.1. Multiplicação</h3>
+        <p>
+            Multiplicam-se os módulos e somam-se os argumentos.
+        </p>
+        $$ z_1 \cdot z_2 = \rho_1 \rho_2 \left[ \cos (\theta_1 + \theta_2) + i \sin (\theta_1 + \theta_2) \right] $$
+
+        <h3>2.2. Divisão</h3>
+        <p>
+            Dividem-se os módulos e subtraem-se os argumentos.
+        </p>
+        $$ \frac{z_1}{z_2} = \frac{\rho_1}{\rho_2} \left[ \cos (\theta_1 - \theta_2) + i \sin (\theta_1 - \theta_2) \right] $$
+
+        <h3>2.3. Potenciação (1ª Fórmula de Moivre)</h3>
+        <p>
+            Eleva-se o módulo à potência $n$ e multiplica-se o argumento por $n$.
+        </p>
+        $$ z^n = \rho^n (\cos n\theta + i \sin n\theta) $$
+
+        <div class="example-block">
+            <strong>Exemplo de Potenciação:</strong> Calcule $z^3$, se $z = 2 (\cos 30^\circ + i \sin 30^\circ)$.
+            <p>Temos $\rho = 2$, $\theta = 30^\circ$, $n = 3$.</p>
+            $$ z^3 = 2^3 \left[ \cos (3 \cdot 30^\circ) + i \sin (3 \cdot 30^\circ) \right] $$
+            $$ z^3 = 8 (\cos 90^\circ + i \sin 90^\circ) $$
+            <p>Convertendo de volta à forma algébrica (sabendo que $\cos 90^\circ = 0$ e $\sin 90^\circ = 1$):</p>
+            $$ z^3 = 8 (0 + i \cdot 1) = 8i $$
+        </div>
+
+        <h2>3. Radiciação (2ª Fórmula de Moivre)</h2>
+
+        <p>
+            A fórmula para encontrar as $n$ raízes de índice $n$ de um complexo $z = \rho (\cos \theta + i \sin \theta)$ é dada por:
+        </p>
+        $$ z_k = \sqrt[n]{\rho} \left[ \cos \left( \frac{\theta + 2k\pi}{n} \right) + i \sin \left( \frac{\theta + 2k\pi}{n} \right) \right] $$
+        
+        Onde $k$ assume valores inteiros de $0$ a $n-1$: $k \in \{0, 1, 2, \dots, n-1\}$.
+
+        <h2>4. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Conversão)</h3>
+            <p>A forma trigonométrica do número complexo $z = -1 + i$ é:</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="A">
+                <li data-option="A">A. $\sqrt{2} (\cos 135^\circ + i \sin 135^\circ)$</li>
+                <li data-option="B">B. $2 (\cos 135^\circ + i \sin 135^\circ)$</li>
+                <li data-option="C">C. $\sqrt{2} (\cos 45^\circ + i \sin 45^\circ)$</li>
+                <li data-option="D">D. $1 (\cos 225^\circ + i \sin 225^\circ)$</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Temos $a=-1$ e $b=1$.</p>
+                <ul>
+                    <li>**Módulo:** $\rho = \sqrt{(-1)^2 + 1^2} = \sqrt{2}$.</li>
+                    <li>**Argumento:** $\cos \theta = -1/\sqrt{2}$ e $\sin \theta = 1/\sqrt{2}$. Isso ocorre no 2º quadrante, onde $\theta = 135^\circ$.</li>
+                </ul>
+                <p><strong>Resposta Correta: A. $\sqrt{2} (\cos 135^\circ + i \sin 135^\circ)$.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Potenciação - Moivre)</h3>
+            <p>Se $z = 3 (\cos 10^\circ + i \sin 10^\circ)$, qual é o módulo de $z^2$?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="D">
+                <li data-option="A">A. 6</li>
+                <li data-option="B">B. 9</li>
+                <li data-option="C">C. 27</li>
+                <li data-option="D">D. O módulo é 9.</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Pela 1ª Fórmula de Moivre, o módulo da potência $z^n$ é $\rho^n$.</p>
+                <p>Aqui, $\rho = 3$ e $n = 2$.</p>
+                $$ |z^2| = \rho^2 = 3^2 = 9 $$
+                <p>O argumento seria $2 \times 10^\circ = 20^\circ$.</p>
+                <p><strong>Resposta Correta: D. O módulo é 9.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

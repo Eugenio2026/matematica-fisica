@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polinômios: Definição, Grau e Raízes</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Polinômios &gt; Conceitos
+        </div>
+
+        <h1>Polinômios: Conceitos Fundamentais</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Polinômios são expressões matemáticas formadas por variáveis e constantes, conectadas por operações de adição, subtração e multiplicação, onde a variável só pode ter expoentes inteiros não negativos.
+        </p>
+        
+        <h2>1. Definição e Forma Geral</h2>
+        
+        <p>
+            Um polinômio $P(x)$ na variável $x$ é uma expressão da forma:
+        </p>
+        
+        $$ P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 $$
+        
+        Onde:
+        <ul>
+            <li>$a_n, a_{n-1}, \dots, a_0$ são os **coeficientes** (números reais ou complexos).</li>
+            <li>$x$ é a variável.</li>
+            <li>$n$ é um número inteiro não negativo.</li>
+        </ul>
+
+        <h3>1.1. Grau de um Polinômio ($\text{grau}(P)$)</h3>
+        <p>
+            O grau de um polinômio não nulo é o maior expoente de $x$ que possui um coeficiente não nulo.
+        </p>
+        <div class="example-block">
+            <strong>Exemplo:</strong> $P(x) = 5x^4 - x^2 + 7$
+            <ul>
+                <li>O maior expoente de $x$ é 4.</li>
+                <li>O coeficiente de $x^4$ ($a_4=5$) é diferente de zero.</li>
+            </ul>
+            <p>Portanto, $\text{grau}(P) = 4$.</p>
+        </div>
+        
+        <p>O **Polinômio Nulo** é aquele em que todos os coeficientes são zero ($P(x)=0$). Por convenção, ele não possui grau definido ou o grau é $-\infty$.</p>
+
+
+        <h2>2. Valor Numérico e Raízes</h2>
+
+        <h3>2.1. Valor Numérico</h3>
+        <p>
+            O valor numérico de um polinômio $P(x)$ para $x=c$ é o número $P(c)$ obtido substituindo $x$ por $c$ na expressão.
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Se $P(x) = x^2 - 3x + 1$, calcule $P(2)$.
+            $$ P(2) = (2)^2 - 3(2) + 1 = 4 - 6 + 1 = -1 $$
+        </div>
+
+        <h3>2.2. Raízes (ou Zeros)</h3>
+        <p>
+            Um número $r$ é uma **raiz** de um polinômio $P(x)$ se o valor numérico de $P(r)$ é igual a zero.
+        </p>
+        $$ r \text{ é raiz de } P(x) \iff P(r) = 0 $$
+
+        <h3>2.3. Teorema Fundamental da Álgebra (TFA)</h3>
+        <p>
+            Todo polinômio de grau $n \ge 1$ com coeficientes complexos (ou reais) possui exatamente $n$ raízes complexas, considerando a multiplicidade de cada raiz.
+        </p>
+
+        <h2>3. Igualdade de Polinômios</h2>
+
+        <p>
+            Dois polinômios, $P(x)$ e $Q(x)$, são considerados **idênticos** ($P(x) \equiv Q(x)$) se, e somente se, eles tiverem o mesmo grau e os coeficientes dos termos correspondentes forem iguais.
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Se $P(x) = (A)x^2 + (B)x + C$ é idêntico a $Q(x) = 5x^2 - 2x + 1$, então:
+            $$ A = 5, \quad B = -2, \quad C = 1 $$
+        </div>
+
+
+        <h2>4. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Grau do Polinômio)</h3>
+            <p>Qual é o grau do polinômio $P(x) = (m^2 - 4)x^3 + (m+2)x^2 + 5x + 1$ para que ele seja do 2º grau?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="A">
+                <li data-option="A">A. $m = 2$</li>
+                <li data-option="B">B. $m = -2$</li>
+                <li data-option="C">C. $m = 4$</li>
+                <li data-option="D">D. $m = 0$</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Para que o polinômio seja do 2º grau, o coeficiente do termo de grau 3 deve ser zero, e o coeficiente do termo de grau 2 deve ser diferente de zero.</p>
+                <ol>
+                    <li>Coeficiente de $x^3$: $m^2 - 4 = 0 \implies m = 2$ ou $m = -2$.</li>
+                    <li>Coeficiente de $x^2$: $m + 2 \neq 0 \implies m \neq -2$.</li>
+                </ol>
+                <p>A única solução que satisfaz as duas condições é $m = 2$.</p>
+                <p><strong>Resposta Correta: A. $m = 2$.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Valor Numérico e Raiz)</h3>
+            <p>Verifique se $x = -1$ é raiz do polinômio $P(x) = x^3 + 2x^2 - x - 2$.</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. Não, $P(-1)=1$</li>
+                <li data-option="B">B. Não, $P(-1)=-2$</li>
+                <li data-option="C">C. Sim, $P(-1)=0$</li>
+                <li data-option="D">D. Sim, $P(-1)=-1$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Calculamos o valor numérico para $x = -1$:</p>
+                $$ P(-1) = (-1)^3 + 2(-1)^2 - (-1) - 2 $$
+                $$ P(-1) = -1 + 2(1) + 1 - 2 $$
+                $$ P(-1) = -1 + 2 + 1 - 2 = 0 $$
+                <p>Como $P(-1) = 0$, $x = -1$ é raiz.</p>
+                <p><strong>Resposta Correta: C. Sim, $P(-1)=0$.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operações com Números Complexos</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Complexos &gt; Operações
+        </div>
+
+        <h1>Operações com Números Complexos</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            As operações básicas com números complexos na forma algébrica ($z = a + bi$) seguem regras semelhantes às operações com expressões algébricas, tratando $i$ como uma variável, mas lembrando que $i^2 = -1$.
+        </p>
+        
+        <h2>1. Adição e Subtração</h2>
+        
+        <p>
+            Sejam $z_1 = a + bi$ e $z_2 = c + di$.
+        </p>
+        
+        <h3>1.1. Adição</h3>
+        <p>
+            Para somar, somamos separadamente as partes reais e as partes imaginárias.
+        </p>
+        $$ z_1 + z_2 = (a + c) + (b + d)i $$
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Se $z_1 = 2 + 3i$ e $z_2 = 1 - 5i$.
+            $$ z_1 + z_2 = (2 + 1) + (3 - 5)i = 3 - 2i $$
+        </div>
+
+        <h3>1.2. Subtração</h3>
+        <p>
+            Para subtrair, subtraímos separadamente as partes reais e as partes imaginárias.
+        </p>
+        $$ z_1 - z_2 = (a - c) + (b - d)i $$
+        
+        <h2>2. Multiplicação</h2>
+
+        <p>
+            A multiplicação é feita aplicando-se a propriedade distributiva (chuveirinho), lembrando-se sempre de substituir $i^2$ por $-1$.
+        </p>
+        
+        $$ z_1 \cdot z_2 = (a + bi)(c + di) = ac + adi + bci + bdi^2 $$
+        $$ z_1 \cdot z_2 = (ac - bd) + (ad + bc)i $$
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Multiplique $z_1 = 2 + i$ por $z_2 = 3 - 4i$.
+            $$ (2 + i)(3 - 4i) = 2(3) + 2(-4i) + i(3) + i(-4i) $$
+            $$ = 6 - 8i + 3i - 4i^2 $$
+            <p>Substituindo $i^2 = -1$:</p>
+            $$ = 6 - 5i - 4(-1) = 6 + 4 - 5i = 10 - 5i $$
+        </div>
+
+        <h2>3. Divisão</h2>
+
+        <p>
+            A divisão de números complexos é a operação mais complexa. Para dividir $z_1$ por $z_2$, devemos multiplicar o numerador e o denominador pelo **conjugado** do denominador. Isso elimina o $i$ do denominador.
+        </p>
+
+        $$ \frac{z_1}{z_2} = \frac{a + bi}{c + di} \times \frac{c - di}{c - di} $$
+
+        <p>
+            Lembrando que o produto de um complexo pelo seu conjugado resulta em um número real:
+            $$ z \cdot \bar{z} = (c + di)(c - di) = c^2 - (di)^2 = c^2 - d^2i^2 = c^2 + d^2 $$
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Divida $\frac{3 + 2i}{1 - i}$.
+            <p>O conjugado do denominador $(1 - i)$ é $(1 + i)$.</p>
+            $$ \frac{3 + 2i}{1 - i} = \frac{3 + 2i}{1 - i} \times \frac{1 + i}{1 + i} = \frac{3 + 3i + 2i + 2i^2}{1^2 + 1^2} $$
+            <p>Substituindo $i^2 = -1$:</p>
+            $$ = \frac{3 + 5i - 2}{2} = \frac{1 + 5i}{2} = \frac{1}{2} + \frac{5}{2}i $$
+        </div>
+
+        <h2>4. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Multiplicação)</h3>
+            <p>O resultado da multiplicação $(1 - i)(2 + 3i)$ é:</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="D">
+                <li data-option="A">A. $5 + 5i$</li>
+                <li data-option="B">B. $-1 - i$</li>
+                <li data-option="C">C. $5 - i$</li>
+                <li data-option="D">D. $5 + i$</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                $$ (1 - i)(2 + 3i) = 1(2) + 1(3i) - i(2) - i(3i) $$
+                $$ = 2 + 3i - 2i - 3i^2 $$
+                $$ = 2 + i - 3(-1) = 2 + 3 + i = 5 + i $$
+                <p><strong>Resposta Correta: D. $5 + i$.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Divisão)</h3>
+            <p>O número complexo $z = \frac{1}{i}$ é igual a:</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="A">
+                <li data-option="A">A. $-i$</li>
+                <li data-option="B">B. $i$</li>
+                <li data-option="C">C. 1</li>
+                <li data-option="D">D. $-1$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>O conjugado do denominador $i = 0 + 1i$ é $\bar{i} = -i$.</p>
+                $$ z = \frac{1}{i} \times \frac{-i}{-i} = \frac{-i}{-i^2} $$
+                <p>Como $-i^2 = -(-1) = 1$:</p>
+                $$ z = \frac{-i}{1} = -i $$
+                <p><strong>Resposta Correta: A. $-i$.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

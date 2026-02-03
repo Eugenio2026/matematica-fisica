@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Função Constante e Função Afim - Matemática Descomplicada</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Funções e Sequências &gt; Função Constante e Função Afim
+        </div>
+
+        <h1>Função Constante e Função Afim (1º Grau)</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            A função de primeiro grau, ou função afim, é representada por uma linha reta e é crucial para modelar fenômenos lineares, como taxas de crescimento e custos fixos.
+        </p>
+
+        <h2>1. Definição da Função Afim</h2>
+        
+        <p>
+            Uma **Função Afim** (ou função de 1º grau) é qualquer função $f: \mathbb{R} \to \mathbb{R}$ que pode ser escrita na forma:
+            $$f(x) = ax + b$$
+            Onde $a$ e $b$ são números reais constantes, com a condição obrigatória de que $a \neq 0$.
+        </p>
+        
+        <h3>1.1. Coeficientes</h3>
+        <ul>
+            <li>**$a$ (Coeficiente Angular):** Determina a inclinação da reta (taxa de variação) e a monotonicidade da função (se é crescente ou decrescente).</li>
+            <li>**$b$ (Coeficiente Linear):** Determina o ponto onde a reta intercepta o eixo $y$.</li>
+        </ul>
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> A função $f(x) = 3x - 6$ é uma função afim, onde $a = 3$ e $b = -6$.
+        </div>
+        
+        <h2>2. Gráfico e Análise do Coeficiente Angular ($a$)</h2>
+
+        <p>
+            O gráfico de toda função afim ($f(x) = ax + b$, com $a \neq 0$) é uma **reta** não paralela ao eixo $x$. O valor de $a$ indica se a função é crescente ou decrescente.
+        </p>
+        
+        <h3>2.1. Crescimento e Decrescimento</h3>
+        <ul>
+            <li>**Função Crescente:** Se o coeficiente angular $a > 0$, a reta é ascendente.</li>
+            <li>**Função Decrescente:** Se o coeficiente angular $a < 0$, a reta é descendente.</li>
+        </ul>
+
+        
+        
+        <h2>3. Raiz (Zero) da Função</h2>
+
+        <p>
+            A **raiz** ou **zero** de uma função afim é o valor de $x$ que anula a função, ou seja, onde $f(x) = 0$. Graficamente, é o ponto onde a reta intercepta o eixo $x$.
+        </p>
+        
+        <h3>3.1. Cálculo da Raiz</h3>
+        <p>
+            Para encontrar a raiz, resolvemos $ax + b = 0$:
+            $$x = -\frac{b}{a}$$
+        </p>
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Para $f(x) = 3x - 6$, a raiz é:
+            $$x = -\frac{-6}{3} = \frac{6}{3} = 2$$
+            O gráfico intercepta o eixo $x$ no ponto $(2, 0)$ e o eixo $y$ no ponto $(0, -6)$.
+        </div>
+
+        <h2>4. Função Constante</h2>
+
+        <p>
+            A **Função Constante** é um caso especial de função afim, onde o coeficiente angular é zero ($a = 0$).
+        </p>
+        
+        <h3>4.1. Definição</h3>
+        <p>
+            $$f(x) = b$$
+            Onde $b$ é um número real fixo. A função assume o mesmo valor $b$ para qualquer valor de $x$.
+        </p>
+        
+        <p>O gráfico de uma função constante é uma **reta horizontal**, paralela ao eixo $x$, passando pelo ponto $(0, b)$.</p>
+
+        
+
+[Image of a graph of a constant function]
+
+
+
+        <h2>5. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos sobre a estrutura e a análise da função afim.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Cálculo do Zero)</h3>
+            <p>Dada a função $f(x) = -4x + 10$. Qual é o zero (raiz) desta função?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="D">
+                <li data-option="A">A. $x = 10$</li>
+                <li data-option="B">B. $x = -4$</li>
+                <li data-option="C">C. $x = 4$</li>
+                <li data-option="D">D. $x = 2,5$</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Para encontrar a raiz, fazemos $f(x) = 0$:</p>
+                $$-4x + 10 = 0$$
+                $$-4x = -10$$
+                $$x = \frac{-10}{-4} = \frac{10}{4} = \frac{5}{2} = 2,5$$
+                <p><strong>Resposta Correta: D. $x = 2,5$.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Análise de Coeficientes)</h3>
+            <p>Considere a função afim $g(x) = \frac{1}{3}x - 2$. O ponto de intersecção com o eixo $y$ e a monotonicidade desta função são, respectivamente:</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. $(0, 2)$ e Decrescente.</li>
+                <li data-option="B">B. $(2, 0)$ e Crescente.</li>
+                <li data-option="C">C. $(0, -2)$ e Crescente.</li>
+                <li data-option="D">D. $(-2, 0)$ e Decrescente.</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>1. **Intersecção com o eixo y:** É dada pelo coeficiente linear $b$. Aqui, $b = -2$. O ponto é $(0, b)$, ou seja, $(0, -2)$.</p>
+                <p>2. **Monotonicidade:** É dada pelo coeficiente angular $a$. Aqui, $a = \frac{1}{3}$. Como $a > 0$, a função é **Crescente**.</p>
+                <p><strong>Resposta Correta: C. $(0, -2)$ e Crescente.</strong></p>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

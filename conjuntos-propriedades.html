@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conjuntos: Relações e Propriedades</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Álgebra &gt; Relações e Propriedades de Conjuntos
+        </div>
+
+        <h1>Relações de Inclusão e Propriedades de Conjuntos</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Além da pertinência de um elemento, é crucial entender a relação de inclusão que existe entre dois conjuntos e as propriedades que definem a igualdade.
+        </p>
+
+        <h2>1. Inclusão e Subconjuntos ($\subset$ e $\supset$)</h2>
+        
+        <p>
+            A relação de inclusão define se um conjunto está contido dentro de outro.
+        </p>
+        
+        <h3>1.1. Subconjunto e Contido</h3>
+        <ul>
+            <li>
+                O símbolo **$\subset$** significa "está contido em" ou "é subconjunto de".
+            </li>
+            <li>
+                Dizemos que $A$ é subconjunto de $B$ ($A \subset B$) se **todo elemento de $A$ também é um elemento de $B$**.
+            </li>
+        </ul>
+        
+
+        <h3>1.2. Contém e Não Contém</h3>
+        <ul>
+            <li>
+                O símbolo **$\supset$** significa "contém". (Se $A \subset B$, então $B \supset A$).
+            </li>
+            <li>
+                O símbolo **$\not\subset$** significa "não está contido em".
+            </li>
+        </ul>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Dados $A=\{1, 2\}$ e $B=\{1, 2, 3\}$.
+            <p>Temos: $A \subset B$ (A está contido em B) e $B \supset A$ (B contém A).</p>
+        </div>
+
+        <p>
+            **Observações Importantes:**
+            <ul>
+                <li>O **Conjunto Vazio ($\emptyset$)** é subconjunto de qualquer conjunto. ($\emptyset \subset A$)</li>
+                <li>Qualquer conjunto é subconjunto de si mesmo. ($A \subset A$)</li>
+            </ul>
+        </p>
+
+        <h2>2. Conjunto das Partes ($\text{P}(A)$)</h2>
+
+        <p>
+            O Conjunto das Partes de $A$, denotado por $\text{P}(A)$, é o conjunto de todos os possíveis subconjuntos de $A$.
+        </p>
+        
+        <h3>2.1. Cardinalidade do Conjunto das Partes</h3>
+        <p>
+            Se um conjunto $A$ tem $n$ elementos (cardinalidade $|A|=n$), então o número de subconjuntos de $A$, que é a cardinalidade do $\text{P}(A)$, é dado por:
+            $$ |\text{P}(A)| = 2^n $$
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Se $A = \{a, b, c\}$, então $|A| = 3$.
+            <p>O número de subconjuntos é $2^3 = 8$.</p>
+            <p>O Conjunto das Partes é:</p>
+            $$\text{P}(A) = \{\emptyset, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}$$
+        </div>
+
+
+        <h2>3. Igualdade de Conjuntos</h2>
+
+        <p>
+            Dois conjuntos $A$ e $B$ são considerados **iguais** ($A = B$) se, e somente se, eles possuem exatamente os mesmos elementos.
+        </p>
+
+        <p>
+            A definição formal de igualdade é:
+            $$ A = B \quad \iff \quad (A \subset B \quad \text{e} \quad B \subset A) $$
+        </p>
+        
+        <p>
+            Isso significa que, se o conjunto A está contido em B e o conjunto B está contido em A, então eles são idênticos.
+        </p>
+        
+        <h3>3.1. Subconjunto Próprio ($\subsetneq$)</h3>
+        <p>
+            $A$ é um subconjunto próprio de $B$ ($A \subsetneq B$) se $A \subset B$ e $A \neq B$. Ou seja, $B$ possui pelo menos um elemento que não está em $A$.
+        </p>
+
+
+        <h2>4. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos nas relações e propriedades de conjuntos.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Cardinalidade do Conjunto das Partes)</h3>
+            <p>O conjunto $A$ possui 5 elementos. Quantos subconjuntos $A$ possui no total?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="D">
+                <li data-option="A">A. 10</li>
+                <li data-option="B">B. 16</li>
+                <li data-option="C">C. 25</li>
+                <li data-option="D">D. 32</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>A cardinalidade do Conjunto das Partes é dada por $2^n$, onde $n=5$.</p>
+                $$ |\text{P}(A)| = 2^5 = 32 $$
+                <p><strong>Resposta Correta: D. 32.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Subconjuntos)</h3>
+            <p>Dados os conjuntos $X=\{a, b, c\}$ e $Y=\{a, b, c, d\}$, qual relação de inclusão é verdadeira?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="B">
+                <li data-option="A">A. $Y \subset X$</li>
+                <li data-option="B">B. $X \subset Y$</li>
+                <li data-option="C">C. $d \subset Y$</li>
+                <li data-option="D">D. $X = Y$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <ul>
+                    <li>A: Falsa, pois $Y$ tem o elemento $d$, que não está em $X$.</li>
+                    <li>B: Verdadeira, pois todos os elementos de $X$ ($a, b, c$) estão em $Y$.</li>
+                    <li>C: Falsa. A relação de inclusão é entre conjuntos. O correto seria $\{d\} \subset Y$. $d$ é um elemento de $Y$ ($d \in Y$).</li>
+                    <li>D: Falsa, pois $X$ e $Y$ têm cardinalidades diferentes.</li>
+                </ul>
+                <p><strong>Resposta Correta: B. $X \subset Y$.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

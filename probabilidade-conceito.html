@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probabilidade: Conceitos e Definição Clássica</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Combinatória &gt; Probabilidade
+        </div>
+
+        <h1>O Conceito de Probabilidade</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            A Probabilidade mede a chance de um evento ocorrer. É um valor entre 0 (evento impossível) e 1 (evento certo), ou de 0% a 100%.
+        </p>
+        
+        <h2>1. Conceitos Fundamentais</h2>
+        
+        <h3>1.1. Experimento Aleatório (E)</h3>
+        <p>
+            É qualquer fenômeno que, quando repetido várias vezes sob as mesmas condições, pode levar a resultados diferentes e imprevisíveis (ex: lançar um dado, sortear uma carta).
+        </p>
+
+        <h3>1.2. Espaço Amostral ($\Omega$ ou S)</h3>
+        <p>
+            É o conjunto de todos os resultados possíveis de um experimento aleatório.
+        </p>
+        <div class="example-block">
+            <strong>Exemplo:</strong> Lançamento de um dado de 6 faces.
+            $$\Omega = \{1, 2, 3, 4, 5, 6\}$$
+            $$|\Omega| = 6$$
+        </div>
+
+        <h3>1.3. Evento (E)</h3>
+        <p>
+            É qualquer subconjunto do espaço amostral. O evento representa o resultado que nos interessa.
+        </p>
+        <div class="example-block">
+            <strong>Exemplo:</strong> No lançamento de um dado, o evento "sair um número par".
+            $$E = \{2, 4, 6\}$$
+            $$|E| = 3$$
+        </div>
+
+        <h2>2. Definição Clássica de Probabilidade</h2>
+
+        <p>
+            Se todos os resultados em um espaço amostral finito são igualmente prováveis, a probabilidade de um evento $E$ ocorrer é dada pela razão entre o número de casos favoráveis e o número total de casos possíveis.
+        </p>
+        
+        $$ P(E) = \frac{\text{Número de Resultados Favoráveis (Casos de E)}}{\text{Número Total de Resultados Possíveis (Casos de } \Omega)} = \frac{|E|}{|\Omega|} $$
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Qual é a probabilidade de tirar um 5 ao lançar um dado de 6 faces?
+            <ul>
+                <li>Espaço Amostral $|\Omega| = 6$</li>
+                <li>Evento (tirar 5) $|E| = 1$</li>
+            </ul>
+            $$ P(5) = \frac{1}{6} \approx 0,1667 \text{ ou } 16,67\% $$
+        </div>
+
+        <h2>3. Probabilidade da União de Eventos</h2>
+
+        <p>
+            A probabilidade de que o evento $A$ **OU** o evento $B$ ocorra ($P(A \cup B)$) é dada pela soma das probabilidades individuais, subtraindo a probabilidade da intersecção (para evitar contagem dupla).
+        </p>
+        
+        $$ P(A \cup B) = P(A) + P(B) - P(A \cap B) $$
+
+        <h3>3.1. Eventos Mutuamente Exclusivos</h3>
+        <p>
+            Se $A$ e $B$ não podem ocorrer ao mesmo tempo ($A \cap B = \emptyset$), eles são **mutuamente exclusivos** e $P(A \cap B) = 0$.
+        </p>
+        $$ P(A \cup B) = P(A) + P(B) \quad \text{(Se forem mutuamente exclusivos)} $$
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> No lançamento de um dado, qual a probabilidade de sair um número par ($A$) ou um número maior que 4 ($B$)?
+            <ul>
+                <li>$A = \{2, 4, 6\}$, $P(A) = 3/6$</li>
+                <li>$B = \{5, 6\}$, $P(B) = 2/6$</li>
+                <li>Intersecção $A \cap B = \{6\}$, $P(A \cap B) = 1/6$</li>
+            </ul>
+            $$ P(A \cup B) = \frac{3}{6} + \frac{2}{6} - \frac{1}{6} = \frac{4}{6} = \frac{2}{3} $$
+        </div>
+
+        <h2>4. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Definição Clássica)</h3>
+            <p>Em um baralho de 52 cartas, qual é a probabilidade de sortear um ás?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="A">
+                <li data-option="A">A. $4/52$</li>
+                <li data-option="B">B. $1/52$</li>
+                <li data-option="C">C. $13/52$</li>
+                <li data-option="D">D. $48/52$</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>O baralho tem $|\Omega| = 52$ cartas.</p>
+                <p>O evento "sortear um ás" tem $|E| = 4$ (um ás de cada naipe).</p>
+                $$ P(\text{Ás}) = \frac{4}{52} $$
+                <p><strong>Resposta Correta: A. $4/52$.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (União de Exclusivos)</h3>
+            <p>Lançam-se dois dados, e o espaço amostral tem 36 resultados. Qual é a probabilidade de a soma ser 2 ou a soma ser 12?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="B">
+                <li data-option="A">A. $1/36$</li>
+                <li data-option="B">B. $2/36$</li>
+                <li data-option="C">C. $4/36$</li>
+                <li data-option="D">D. $1/6$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Os eventos são mutuamente exclusivos (a soma não pode ser 2 e 12 ao mesmo tempo).</p>
+                <ul>
+                    <li>Evento $A$ (Soma = 2): $\{(1, 1)\}$. $P(A) = 1/36$.</li>
+                    <li>Evento $B$ (Soma = 12): $\{(6, 6)\}$. $P(B) = 1/36$.</li>
+                </ul>
+                $$ P(A \cup B) = P(A) + P(B) = \frac{1}{36} + \frac{1}{36} = \frac{2}{36} $$
+                <p><strong>Resposta Correta: B. $2/36$.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

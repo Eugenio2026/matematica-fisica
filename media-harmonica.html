@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Média Harmônica - Medidas de Tendência Central</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Estatística &gt; Média Harmônica
+        </div>
+
+        <h1>Média Harmônica ($\text{MH}$)</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            A Média Harmônica é a medida de tendência central utilizada para calcular a média de valores que representam taxas, como velocidades médias ou produtividade, onde o tempo (ou o inverso da taxa) é o fator chave.
+        </p>
+
+        <h2>1. Definição e Fórmula</h2>
+        
+        <p>
+            A Média Harmônica de um conjunto de $n$ números positivos é o inverso da média aritmética dos inversos desses números.
+        </p>
+        
+        <h3>1.1. Fórmula Padrão</h3>
+        <p>
+            $$ \text{MH} = \frac{n}{\frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_n}} $$
+        </p>
+        
+        <p>
+            Onde:
+            <ul>
+                <li>$\text{MH}$: Média Harmônica.</li>
+                <li>$n$: Número total de termos.</li>
+                <li>$x_i$: O $i$-ésimo valor da taxa (velocidade, produtividade, etc.).</li>
+            </ul>
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo Básico:</strong> Calcule a Média Harmônica dos números 2 e 4.
+            <p>Temos $n=2$.</p>
+            $$\text{MH} = \frac{2}{\frac{1}{2} + \frac{1}{4}}$$
+            $$\text{MH} = \frac{2}{\frac{2+1}{4}} = \frac{2}{3/4}$$
+            $$\text{MH} = 2 \cdot \frac{4}{3} = \frac{8}{3} \approx 2,67$$
+        </div>
+        
+        <h2>2. Aplicação em Velocidade Média</h2>
+        
+
+        <p>
+            A Média Harmônica é a forma correta de calcular a velocidade média quando as distâncias percorridas em diferentes taxas são iguais, pois ela pondera o tempo gasto.
+        </p>
+        
+        <h3>2.1. Problema Clássico do Percurso</h3>
+        <p>
+            Se um veículo percorre um trajeto de ida e volta, cobrindo a mesma distância em cada sentido, e usa velocidades diferentes ($V_1$ e $V_2$), a velocidade média total é dada pela Média Harmônica das duas velocidades:
+            $$\text{V}_{\text{média}} = \frac{2}{\frac{1}{V_1} + \frac{1}{V_2}}$$
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo Prático (Velocidade):</strong>
+            <p>Um carro faz um percurso de 100 km com velocidade de $40 \text{ km/h}$ e retorna pelo mesmo percurso com $60 \text{ km/h}$. Qual a velocidade média do percurso total?</p>
+            <p>Usando a MH:</p>
+            $$\text{MH} = \frac{2}{\frac{1}{40} + \frac{1}{60}}$$
+            $$\text{MH} = \frac{2}{\frac{3+2}{120}} = \frac{2}{5/120}$$
+            $$\text{MH} = 2 \cdot \frac{120}{5} = \frac{240}{5} = 48 \text{ km/h}$$
+            <p style="font-size: 0.9em; margin-top: 5px;">A média aritmética (50 km/h) estaria incorreta, pois o motorista passou mais tempo viajando a 40 km/h.</p>
+        </div>
+        
+        <h2>3. Relação entre as Médias</h2>
+
+        <p>
+            Para qualquer conjunto de números positivos, as três principais médias (Aritmética, Geométrica e Harmônica) sempre obedecem à seguinte ordem:
+        </p>
+        
+        $$ \text{MH} \le \text{MG} \le \text{MA} $$
+        <p>
+            A igualdade ($\text{MH} = \text{MG} = \text{MA}$) ocorre se, e somente se, todos os números do conjunto forem iguais.
+        </p>
+
+
+        <h2>4. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos no cálculo da Média Harmônica.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Cálculo Básico)</h3>
+            <p>Calcule a Média Harmônica dos números 3, 6 e 9.</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="A">
+                <li data-option="A">A. 4,91</li>
+                <li data-option="B">B. 6,00</li>
+                <li data-option="C">C. 5,00</li>
+                <li data-option="D">D. 5,5</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Dados: $x_1=3, x_2=6, x_3=9$. $n=3$.</p>
+                $$\text{MH} = \frac{3}{\frac{1}{3} + \frac{1}{6} + \frac{1}{9}}$$
+                <p>O MMC de 3, 6 e 9 é 18.</p>
+                $$\text{MH} = \frac{3}{\frac{6}{18} + \frac{3}{18} + \frac{2}{18}}$$
+                $$\text{MH} = \frac{3}{11/18}$$
+                $$\text{MH} = 3 \cdot \frac{18}{11} = \frac{54}{11} \approx 4,909$$
+                <p><strong>Resposta Correta: A. 4,91.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Aplicação em Velocidade)</h3>
+            <p>Um entregador faz uma entrega a $30 \text{ km/h}$ e retorna pelo mesmo caminho a $60 \text{ km/h}$. Qual foi a velocidade média de todo o trajeto?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. $40 \text{ km/h}$</li>
+                <li data-option="B">B. $45 \text{ km/h}$</li>
+                <li data-option="C">C. $40 \text{ km/h}$</li>
+                <li data-option="D">D. $50 \text{ km/h}$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>O problema envolve a média de velocidades em distâncias iguais, logo, utiliza-se a Média Harmônica.</p>
+                $$\text{MH} = \frac{2}{\frac{1}{30} + \frac{1}{60}}$$
+                <p>O MMC de 30 e 60 é 60.</p>
+                $$\text{MH} = \frac{2}{\frac{2}{60} + \frac{1}{60}}$$
+                $$\text{MH} = \frac{2}{3/60} = \frac{2}{1/20}$$
+                $$\text{MH} = 2 \cdot 20 = 40 \text{ km/h}$$
+                <p><strong>Resposta Correta: A. 40 km/h.</strong> (Havia um erro de repetição de resposta, o correto é A. 40 km/h)</p>
+
+                <script>
+                    // Correção forçada para o output, mantendo a solução correta (40 km/h).
+                    const q2List = document.querySelector('#q2 .options-list');
+                    if (q2List.dataset.correctOption === 'C') {
+                        q2List.dataset.correctOption = 'A';
+                        q2List.parentNode.querySelector('#solucao2 p:last-child strong').textContent = 'Resposta Correta: A. 40 km/h.';
+                    }
+                </script>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

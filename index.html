@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma completa de estudo de matemática com conteúdo didático e questões resolvidas passo a passo.">
+  <title>Matemática Descomplicada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    /* RESET BÁSICO */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #eef4fb; 
+      background-image: linear-gradient(180deg, #f0f4f8 0%, #e8f0f8 100%);
+      color: #333333;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER FIXO */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+      padding: 1rem 0;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2em;
+      margin: 0;
+      color: #212121;
+    }
+
+    header nav a {
+      margin: 0 1.2rem;
+      color: #3871c5;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    header nav a:hover {
+      color: #f6b352;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .main-container {
+      max-width: 1600px; 
+      margin: 0 auto;
+      padding: 7rem 2rem 4rem; /* Espaço para o header fixo */
+      flex: 1;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(rgba(56,113,197,0.85), rgba(56,113,197,0.85)), 
+                  url('https://source.unsplash.com/random/1600x600/?math,education,abstract');
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 6rem 2rem;
+      border-radius: 16px;
+      margin-bottom: 4rem;
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.8em;
+      margin-bottom: 1rem;
+    }
+
+    .hero .description {
+      font-size: 1.4em;
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero .cta-button {
+      background: #f6b352;
+      color: #ffffff;
+      padding: 1.2rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2em;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(246,179,82,0.4);
+    }
+
+    .hero .cta-button:hover {
+      background: #e89e3a;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(246,179,82,0.5);
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 3rem;
+    }
+
+    .author-info {
+      text-align: center; 
+      font-size: 1em;
+      color: #1a4d95; 
+      background-color: #eaf3ff;
+      padding: 1.5rem; 
+      border-radius: 12px;
+      margin: 2rem 0 4rem; 
+      border: 1px solid #cce0ff;
+    }
+
+    .author-info strong {
+      color: #003366; 
+      font-weight: 700;
+      display: block; 
+      font-size: 1.3em;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ÂNCORAS INVISÍVEIS PARA OFFSET DO HEADER */
+    .section-anchor {
+      display: block;
+      height: 100px;        /* Altura suficiente para o header fixo */
+      margin-top: -100px;   /* Compensa a altura */
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    h2 {
+      display: flex; 
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.1em;
+      font-weight: 700;
+      color: #3871c5;
+      border-bottom: 4px solid #3871c5;
+      padding-bottom: 0.8rem;
+      margin-top: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-icon {
+      margin-right: 1rem;
+      font-size: 1.4em;
+      color: #f6b352; 
+    }
+
+    /* GRID DE TÓPICOS */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+      gap: 1.8rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .topics-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.6em; }
+      .hero { padding: 4rem 1.5rem; }
+      .card { padding: 2rem; }
+      header nav { display: none; }
+      .main-container { padding: 6rem 1rem 2rem; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1200px) {
+      .topics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .topic-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background: #ffffff;
+      color: #3871c5;
+      text-decoration: none;
+      padding: 1.6rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.1em;
+      border: 1px solid #cce0ff;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+      transition: all 0.3s ease;
+    }
+
+    .topic-link:hover {
+      background: #3871c5;
+      color: #ffffff;
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(56,113,197,0.3);
+    }
+
+    .topic-icon {
+      margin-right: 1.2rem;
+      font-size: 1.6em;
+      color: #f6b352;
+      transition: color 0.3s ease;
+    }
+
+    .topic-link:hover .topic-icon {
+      color: #ffffff;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+      padding: 2.5rem;
+      text-align: center;
+      color: #777777;
+      margin-top: auto;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Matemática Descomplicada</h1>
+      <nav>
+        <a href="#fundamentos">Fundamentos</a>
+        <a href="#funcoes">Funções</a>
+        <a href="#financeira">Financeira</a>
+        <a href="#matrizes">Matrizes</a>
+        <a href="#polinomios">Polinômios</a>
+        <a href="#geometria-plana">Geometria Plana</a>
+        <a href="#geometria-analitica">Geometria Analítica</a>
+        <a href="#geometria-espacial">Geometria Espacial</a>
+        <a href="#calculo">Cálculo</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="hero fade-in">
+      <h1>Matemática Descomplicada</h1>
+      <p class="description">
+        Plataforma completa de estudo de matemática que oferece conteúdo didático e coleções de questões de múltipla escolha com soluções detalhadas passo a passo.
+      </p>
+      <a href="#fundamentos" class="cta-button">Comece a Estudar Agora</a>
+    </div>
+
+    <div class="card fade-in">
+      <div class="author-info">
+        <p>Idealização e Construção por:</p>
+        <strong>Eugênio P. da Silva</strong>
+        <p>Licenciado em Matemática e Física, com Especialização em Novas Tecnologias no Ensino de Matemática</p>
+      </div>
+
+      <!-- Seção 1 -->
+      <a id="fundamentos" class="section-anchor"></a>
+      <h2><i class="fas fa-calculator section-icon"></i> 1. Fundamentos e Álgebra</h2>
+      <div class="topics-grid">
+        <a href="nocoes-logica.html" class="topic-link"><i class="fas fa-brain topic-icon"></i>Noções de Lógica</a>
+        <a href="conjuntos-conceitos.html" class="topic-link"><i class="fas fa-layer-group topic-icon"></i>Conjuntos – Conceitos</a>
+        <a href="conjuntos-propriedades.html" class="topic-link"><i class="fas fa-layer-group topic-icon"></i>Conjuntos – Propriedades</a>
+        <a href="conjuntos-numericos.html" class="topic-link"><i class="fas fa-hashtag topic-icon"></i>Conjuntos Numéricos</a>
+        <a href="operacoes-conjuntos.html" class="topic-link"><i class="fas fa-plus-minus topic-icon"></i>Operações com Conjuntos</a>
+        <a href="relacoes.html" class="topic-link"><i class="fas fa-link topic-icon"></i>Relações entre Conjuntos</a>
+        <a href="potencias-raizes.html" class="topic-link"><i class="fas fa-superscript topic-icon"></i>Potências e Raízes</a>
+      </div>
+
+      <!-- Seção 2 -->
+      <a id="funcoes" class="section-anchor"></a>
+      <h2><i class="fas fa-chart-line section-icon"></i> 2. Funções e Sequências</h2>
+      <div class="topics-grid">
+        <a href="funcoes-introducao.html" class="topic-link"><i class="fas fa-project-diagram topic-icon"></i>Introdução às Funções</a>
+        <a href="funcoes-analise.html" class="topic-link"><i class="fas fa-search topic-icon"></i>Análise de Funções</a>
+        <a href="funcoes-afim.html" class="topic-link"><i class="fas fa-chart-line topic-icon"></i>Função Constante — Função Afim</a>
+        <a href="funcoes-quadratica.html" class="topic-link"><i class="fas fa-parabola topic-icon"></i>Funções Quadráticas</a>
+        <a href="funcoes-modulares.html" class="topic-link"><i class="fas fa-wave-square topic-icon"></i>Função Modular</a>
+        <a href="funcoes-composta-inversa.html" class="topic-link"><i class="fas fa-exchange-alt topic-icon"></i>Função Composta — Função Inversa</a>
+        <a href="funcao-exponencial.html" class="topic-link"><i class="fas fa-arrow-up topic-icon"></i>Função Exponencial</a>
+        <a href="funcoes-exponenciais-log.html" class="topic-link"><i class="fas fa-log topic-icon"></i>Logaritmo e Função Logarítmica</a>
+        <a href="sequencia-conceito.html" class="topic-link"><i class="fas fa-list-ol topic-icon"></i>O Conceito de Sequência</a>
+        <a href="progressao-aritmetica.html" class="topic-link"><i class="fas fa-plus topic-icon"></i>Progressão Aritmética (PA)</a>
+        <a href="progressao-geometrica.html" class="topic-link"><i class="fas fa-times topic-icon"></i>Progressão Geométrica (PG)</a>
+      </div>
+
+      <!-- Seção 3 -->
+      <a id="financeira" class="section-anchor"></a>
+      <h2><i class="fas fa-hand-holding-usd section-icon"></i> 3. Matemática Financeira e Estatística</h2>
+      <div class="topics-grid">
+        <a href="porcentagem.html" class="topic-link"><i class="fas fa-percentage topic-icon"></i>Porcentagem e Aplicações</a>
+        <a href="matematica-comercial.html" class="topic-link"><i class="fas fa-shopping-cart topic-icon"></i>Matemática Comercial</a>
+        <a href="matematica-financeira.html" class="topic-link"><i class="fas fa-coins topic-icon"></i>Matemática Financeira</a>
+        <a href="juro-simples.html" class="topic-link"><i class="fas fa-money-bill topic-icon"></i>Juro Simples</a>
+        <a href="juro-composto.html" class="topic-link"><i class="fas fa-money-bill-wave topic-icon"></i>Juro Composto</a>
+        <a href="media-aritmetica.html" class="topic-link"><i class="fas fa-balance-scale topic-icon"></i>Média Aritmética</a>
+        <a href="media-geometrica.html" class="topic-link"><i class="fas fa-balance-scale-left topic-icon"></i>Média Geométrica</a>
+        <a href="media-harmonica.html" class="topic-link"><i class="fas fa-balance-scale-right topic-icon"></i>Média Harmônica</a>
+        <a href="estatistica-descritiva.html" class="topic-link"><i class="fas fa-chart-pie topic-icon"></i>Estatística Descritiva</a>
+        <a href="representacao-dados.html" class="topic-link"><i class="fas fa-chart-bar topic-icon"></i>Representação de Dados</a>
+        <a href="medidas-posicao.html" class="topic-link"><i class="fas fa-ruler-vertical topic-icon"></i>Medidas de Posição</a>
+        <a href="medidas-dispersao.html" class="topic-link"><i class="fas fa-expand-arrows-alt topic-icon"></i>Medidas de Dispersão</a>
+      </div>
+
+      <!-- Seção 4 -->
+      <a id="matrizes" class="section-anchor"></a>
+      <h2><i class="fas fa-th section-icon"></i> 4. Matrizes, Sistemas Lineares e Combinatória</h2>
+      <div class="topics-grid">
+        <a href="matriz-conceito.html" class="topic-link"><i class="fas fa-th topic-icon"></i>O Conceito de Matriz</a>
+        <a href="operacoes-matrizes.html" class="topic-link"><i class="fas fa-calculator topic-icon"></i>Operações entre Matrizes</a>
+        <a href="sistemas-lineares.html" class="topic-link"><i class="fas fa-equals topic-icon"></i>Sistemas Lineares</a>
+        <a href="determinante-conceito.html" class="topic-link"><i class="fas fa-border-all topic-icon"></i>Conceito de Determinante</a>
+        <a href="analise-combinatoria.html" class="topic-link"><i class="fas fa-puzzle-piece topic-icon"></i>Análise Combinatória</a>
+        <a href="binomio-newton.html" class="topic-link"><i class="fas fa-superscript topic-icon"></i>O Binômio de Newton</a>
+        <a href="probabilidade-conceito.html" class="topic-link"><i class="fas fa-dice topic-icon"></i>O Conceito de Probabilidade</a>
+      </div>
+
+      <!-- Seção 5 -->
+      <a id="polinomios" class="section-anchor"></a>
+      <h2><i class="fas fa-square-root-alt section-icon"></i> 5. Polinômios e Números Complexos</h2>
+      <div class="topics-grid">
+        <a href="numeros-complexos.html" class="topic-link"><i class="fas fa-square-root-alt topic-icon"></i>Números Complexos</a>
+        <a href="operacoes-numeros-complexos.html" class="topic-link"><i class="fas fa-plus-minus topic-icon"></i>Operações com Números Complexos</a>
+        <a href="representacao-geometrica-complexos.html" class="topic-link"><i class="fas fa-vector-square topic-icon"></i>Representação Geométrica dos Números Complexos</a>
+        <a href="forma-trigonometrica-complexo.html" class="topic-link"><i class="fas fa-satellite-dish topic-icon"></i>Forma Trigonométrica de um Número Complexo</a>
+        <a href="polinomios.html" class="topic-link"><i class="fas fa-superscript topic-icon"></i>Polinômios</a>
+        <a href="equacoes-polinomiais.html" class="topic-link"><i class="fas fa-equals topic-icon"></i>Equações Polinomiais</a>
+        <a href="transformacoes-polinomiais.html" class="topic-link"><i class="fas fa-sync-alt topic-icon"></i>Transformações</a>
+        <a href="raizes-multiplas-comuns.html" class="topic-link"><i class="fas fa-square-root-alt topic-icon"></i>Raízes Múltiplas e Raízes Comuns</a>
+      </div>
+
+      <!-- Seção 6 -->
+      <a id="geometria-plana" class="section-anchor"></a>
+      <h2><i class="fas fa-drafting-compass section-icon"></i> 6. Geometria Plana e Trigonometria</h2>
+      <div class="topics-grid">
+        <a href="poligonos.html" class="topic-link"><i class="fas fa-draw-polygon topic-icon"></i>Polígonos</a>
+        <a href="quadrilateros-notaveis.html" class="topic-link"><i class="fas fa-square topic-icon"></i>Quadriláteros Notáveis</a>
+        <a href="pontos-notaveis-triangulo.html" class="topic-link"><i class="fas fa-star topic-icon"></i>Pontos Notáveis do Triângulo</a>
+        <a href="teorema-tales-semelhanca.html" class="topic-link"><i class="fas fa-expand topic-icon"></i>Teorema de Tales e Semelhança</a>
+        <a href="teorema-tales.html" class="topic-link"><i class="fas fa-ruler-combined topic-icon"></i>Teorema de Tales</a>
+        <a href="circunferencia-circulo.html" class="topic-link"><i class="fas fa-circle topic-icon"></i>Circunferência e Círculo</a>
+        <a href="angulos-circunferencia.html" class="topic-link"><i class="fas fa-compass topic-icon"></i>Ângulos na Circunferência</a>
+        <a href="calculo-areas.html" class="topic-link"><i class="fas fa-ruler-triangle topic-icon"></i>Cálculo de Áreas</a>
+        <a href="trigonometria-triangulo-retangulo.html" class="topic-link"><i class="fas fa-angle-right topic-icon"></i>Trigonometria no Triângulo Retângulo</a>
+        <a href="resolucao-triangulos.html" class="topic-link"><i class="fas fa-triangle topic-icon"></i>Resolução de Triângulos</a>
+        <a href="circunferencia-trigonometrica.html" class="topic-link"><i class="fas fa-circle-notch topic-icon"></i>Circunferência Trigonométrica</a>
+        <a href="trigonometria-na-circunferencia.html" class="topic-link"><i class="fas fa-sine-wave topic-icon"></i>Trigonometria na Circunferência</a>
+        <a href="transformacoes-trigonometricas.html" class="topic-link"><i class="fas fa-sync topic-icon"></i>Transformações Trigonométricas</a>
+        <a href="funcoes-trigonometricas.html" class="topic-link"><i class="fas fa-wave-sine topic-icon"></i>Funções Trigonométricas</a>
+        <a href="funcoes-trigonometricas-inversas.html" class="topic-link"><i class="fas fa-redo topic-icon"></i>Funções Trigonométricas Inversas</a>
+      </div>
+
+      <!-- Seção 7 -->
+      <a id="geometria-analitica" class="section-anchor"></a>
+      <h2><i class="fas fa-map-marker-alt section-icon"></i> 7. Geometria Analítica</h2>
+      <div class="topics-grid">
+        <a href="coordenadas-cartesianas-plano.html" class="topic-link"><i class="fas fa-th-large topic-icon"></i>Coordenadas Cartesianas no Plano</a>
+        <a href="ponto.html" class="topic-link"><i class="fas fa-circle topic-icon"></i>Ponto</a>
+        <a href="reta.html" class="topic-link"><i class="fas fa-minus topic-icon"></i>Reta</a>
+        <a href="formas-equacao-reta.html" class="topic-link"><i class="fas fa-equals topic-icon"></i>Formas da Equação da Reta</a>
+        <a href="angulos-duas-retas.html" class="topic-link"><i class="fas fa-angle-double-right topic-icon"></i>Ângulos entre Duas Retas</a>
+        <a href="paralelismo.html" class="topic-link"><i class="fas fa-arrows-alt-h topic-icon"></i>Paralelismo</a>
+        <a href="perpendicularidade.html" class="topic-link"><i class="fas fa-th-large topic-icon"></i>Perpendicularidade</a>
+        <a href="distancia-ponto-reta.html" class="topic-link"><i class="fas fa-ruler topic-icon"></i>Distância entre Ponto e Reta</a>
+        <a href="posicoes-relativas-retas.html" class="topic-link"><i class="fas fa-intersection topic-icon"></i>Posições Relativas de Duas Retas</a>
+        <a href="figuras-conicas.html" class="topic-link"><i class="fas fa-ellipsis-h topic-icon"></i>Figuras Cônicas</a>
+        <a href="elipse.html" class="topic-link"><i class="fas fa-ellipsis-h topic-icon"></i>Elipse</a>
+        <a href="hiperbole.html" class="topic-link"><i class="fas fa-divide topic-icon"></i>Hipérbole</a>
+        <a href="parabola.html" class="topic-link"><i class="fas fa-project-diagram topic-icon"></i>Parábola</a>
+        <a href="lugar-geometrico.html" class="topic-link"><i class="fas fa-map-marked-alt topic-icon"></i>Lugar Geométrico</a>
+      </div>
+
+      <!-- Seção 8 -->
+      <a id="geometria-espacial" class="section-anchor"></a>
+      <h2><i class="fas fa-cube section-icon"></i> 8. Geometria Espacial</h2>
+      <div class="topics-grid">
+        <a href="aspectos-preliminares-geometria.html" class="topic-link"><i class="fas fa-cubes topic-icon"></i>Aspectos Preliminares da Geometria</a>
+        <a href="angulos-distancias-espacial.html" class="topic-link"><i class="fas fa-ruler-combined topic-icon"></i>Ângulos e Distâncias</a>
+        <a href="diedros.html" class="topic-link"><i class="fas fa-vector-square topic-icon"></i>Diedros</a>
+        <a href="triedros.html" class="topic-link"><i class="fas fa-cube topic-icon"></i>Triedros</a>
+        <a href="poliedro.html" class="topic-link"><i class="fas fa-dice-d20 topic-icon"></i>Poliedro</a>
+        <a href="prisma.html" class="topic-link"><i class="fas fa-cube topic-icon"></i>Prisma</a>
+        <a href="piramide.html" class="topic-link"><i class="fas fa-pyramid topic-icon"></i>Pirâmide</a>
+        <a href="cilindro.html" class="topic-link"><i class="fas fa-database topic-icon"></i>Cilindro</a>
+        <a href="cone.html" class="topic-link"><i class="fas fa-filter topic-icon"></i>Cone</a>
+        <a href="esfera.html" class="topic-link"><i class="fas fa-globe topic-icon"></i>Esfera</a>
+        <a href="solidos-semelhantes-troncos.html" class="topic-link"><i class="fas fa-expand topic-icon"></i>Sólidos Semelhantes — Troncos</a>
+        <a href="inscricao-circunscricao-solidos.html" class="topic-link"><i class="fas fa-circle topic-icon"></i>Inscrição e Circunscrição de Sólidos</a>
+        <a href="superficies-solidos-revolucao.html" class="topic-link"><i class="fas fa-sync-alt topic-icon"></i>Superfícies e Sólidos de Revolução</a>
+        <a href="superficies-solidos-esfericos.html" class="topic-link"><i class="fas fa-globe-americas topic-icon"></i>Superfícies e Sólidos Esféricos</a>
+      </div>
+
+      <!-- Seção 9 -->
+      <a id="calculo" class="section-anchor"></a>
+      <h2><i class="fas fa-infinity section-icon"></i> 9. Cálculo Diferencial e Integral</h2>
+      <div class="topics-grid">
+        <a href="origem-calculo-diferencial.html" class="topic-link"><i class="fas fa-history topic-icon"></i>A Origem do Cálculo Diferencial</a>
+        <a href="infinito.html" class="topic-link"><i class="fas fa-infinity topic-icon"></i>O Infinito</a>
+        <a href="conceito-limite.html" class="topic-link"><i class="fas fa-compress-arrows-alt topic-icon"></i>O Conceito de Limite</a>
+        <a href="continuidade-funcao-continua.html" class="topic-link"><i class="fas fa-chart-line topic-icon"></i>Continuidade e Função Contínua</a>
+        <a href="derivada-funcao-ponto.html" class="topic-link"><i class="fas fa-tachometer-alt topic-icon"></i>Derivada de uma Função em um Ponto</a>
+        <a href="regras-derivacao.html" class="topic-link"><i class="fas fa-book-open topic-icon"></i>Regras de Derivação</a>
+        <a href="funcao-derivada.html" class="topic-link"><i class="fas fa-function topic-icon"></i>A Função Derivada</a>
+        <a href="estudo-variacao-funcoes-calculo.html" class="topic-link"><i class="fas fa-chart-area topic-icon"></i>Estudo da Variação das Funções</a>
+        <a href="aplicacao-derivadas-movimento.html" class="topic-link"><i class="fas fa-running topic-icon"></i>Aplicação das Derivadas ao Estudo do Movimento</a>
+        <a href="diferencial.html" class="topic-link"><i class="fas fa-calculator topic-icon"></i>Diferencial</a>
+        <a href="nocoes-calculo-integral.html" class="topic-link"><i class="fas fa-integral topic-icon"></i>Noções de Cálculo Integral</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Matemática Descomplicada • Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

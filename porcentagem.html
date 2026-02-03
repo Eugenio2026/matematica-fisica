@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porcentagem - Conceitos e Cálculos</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Aritmética &gt; Porcentagem
+        </div>
+
+        <h1>Porcentagem (%)</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Porcentagem é uma razão cujo denominador é 100. Ela é usada para expressar uma proporção de um todo, sendo indispensável em contextos financeiros, estatísticos e cotidianos.
+        </p>
+
+        <h2>1. Formas de Representação</h2>
+        
+        <p>
+            Uma porcentagem pode ser expressa de três maneiras equivalentes:
+        </p>
+        
+        <h3>1.1. Razão Centesimal, Forma Decimal e Símbolo</h3>
+        <table border="1" style="width:100%; text-align: center; border-collapse: collapse; margin: 15px 0;">
+            <thead>
+                <tr>
+                    <th style="padding: 10px; background-color: var(--p); color: white;">Símbolo (%)</th>
+                    <th style="padding: 10px; background-color: var(--p); color: white;">Razão Centesimal (Fração)</th>
+                    <th style="padding: 10px; background-color: var(--p); color: white;">Forma Decimal (Fator)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px;">$25\%$</td>
+                    <td style="padding: 10px;">$\frac{25}{100}$</td>
+                    <td style="padding: 10px;">$0,25$</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;">$10\%$</td>
+                    <td style="padding: 10px;">$\frac{10}{100}$</td>
+                    <td style="padding: 10px;">$0,10$ (ou $0,1$)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;">$150\%$</td>
+                    <td style="padding: 10px;">$\frac{150}{100}$</td>
+                    <td style="padding: 10px;">$1,50$ (ou $1,5$)</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <p>
+            Para converter o percentual para a forma decimal, basta dividir o número por 100 (ou deslocar a vírgula duas casas para a esquerda).
+        </p>
+
+        <h2>2. Cálculo Básico</h2>
+
+        <p>
+            Calcular a porcentagem de um valor significa multiplicar esse valor pela sua representação decimal.
+        </p>
+
+        <h3>2.1. Fórmula Básica</h3>
+        $$ \text{Valor Parcial} = \text{Taxa Decimal} \times \text{Valor Total} $$
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Calcular $30\%$ de R\$ 400,00.
+            <ol>
+                <li>Converta $30\%$ para a forma decimal: $0,30$.</li>
+                <li>Multiplique pelo valor total: $0,30 \times 400$.</li>
+            </ol>
+            $$\text{Resultado} = \text{R\$} 120,00$$
+        </div>
+
+
+        <h2>3. Acréscimos e Decréscimos (Fator Multiplicativo)</h2>
+
+        <p>
+            Para calcular o valor final após um aumento (acréscimo) ou desconto (decréscimo) percentual, utiliza-se o **Fator Multiplicativo** ($F$). Esta é a forma mais rápida e eficiente para cálculos sequenciais.
+        </p>
+
+        <h3>3.1. Fator de Acréscimo (Aumento)</h3>
+        <p>
+            Se a taxa de aumento é $i$ (na forma decimal), o fator é $F = 1 + i$.
+            $$ \text{Valor Final} = \text{Valor Inicial} \times (1 + i) $$
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo (Aumento de $10\%$):</strong> Um produto custa R\$ 80,00 e sofre um aumento de $10\%$.
+            <p>$i = 0,10$. Fator $F = 1 + 0,10 = 1,10$.</p>
+            $$\text{Valor Final} = 80 \times 1,10 = \text{R\$} 88,00$$
+        </div>
+        
+        <h3>3.2. Fator de Decréscimo (Desconto)</h3>
+        <p>
+            Se a taxa de desconto é $i$ (na forma decimal), o fator é $F = 1 - i$.
+            $$ \text{Valor Final} = \text{Valor Inicial} \times (1 - i) $$
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo (Desconto de $20\%$):</strong> Um produto custa R\$ 150,00 e tem um desconto de $20\%$.
+            <p>$i = 0,20$. Fator $F = 1 - 0,20 = 0,80$.</p>
+            $$\text{Valor Final} = 150 \times 0,80 = \text{R\$} 120,00$$
+        </div>
+
+
+        <h2>4. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos em Porcentagem.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Cálculo Básico)</h3>
+            <p>Em uma sala de 40 alunos, $15\%$ foram reprovados. Quantos alunos foram reprovados?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="B">
+                <li data-option="A">A. 5 alunos</li>
+                <li data-option="B">B. 6 alunos</li>
+                <li data-option="C">C. 8 alunos</li>
+                <li data-option="D">D. 10 alunos</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Taxa decimal: $15\% = 0,15$.</p>
+                $$\text{Reprovados} = 0,15 \times 40$$
+                $$\text{Reprovados} = 6$$
+                <p><strong>Resposta Correta: B. 6 alunos.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Acréscimo e Decréscimo)</h3>
+            <p>Um produto que custava R\$ 200,00 sofreu um aumento de $25\%$. Qual é o novo preço?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. R\$ 225,00</li>
+                <li data-option="B">B. R\$ 240,00</li>
+                <li data-option="C">C. R\$ 250,00</li>
+                <li data-option="D">D. R\$ 260,00</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Aumento de $25\%$ ($\text{i} = 0,25$). O Fator Multiplicativo é $F = 1 + 0,25 = 1,25$.</p>
+                $$\text{Novo Preço} = 200 \times 1,25$$
+                $$\text{Novo Preço} = 250$$
+                <p><strong>Resposta Correta: C. R\$ 250,00.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

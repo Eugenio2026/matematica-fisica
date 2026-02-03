@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relações - Matemática Descomplicada</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3867d6; /* Cor do Título Principal */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Fundamentos e Álgebra &gt; Relações
+        </div>
+
+        <h1>Relações</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Relações estabelecem conexões entre elementos de dois conjuntos. Este conceito é a ponte fundamental que leva ao estudo das Funções.
+        </p>
+
+        <h2>1. Produto Cartesiano ($A \times B$)</h2>
+        
+        <p>
+            O **Produto Cartesiano** de dois conjuntos $A$ e $B$, denotado por $A \times B$ (lê-se "A cartesiano B"), é o conjunto de todos os pares ordenados $(x, y)$, onde o primeiro elemento ($x$) pertence a $A$ e o segundo elemento ($y$) pertence a $B$.
+        </p>
+        
+        <h3>1.1. Definição Matemática</h3>
+        <p>
+            $$A \times B = \{(x, y) \mid x \in A \text{ e } y \in B\}$$
+        </p>
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Se $A = \{1, 2\}$ e $B = \{a, b\}$, o produto cartesiano é:
+            $$A \times B = \{(1, a), (1, b), (2, a), (2, b)\}$$
+            Note que, se $A$ tem $m$ elementos e $B$ tem $n$ elementos, então $A \times B$ tem $m \times n$ elementos.
+        </div>
+        
+        <p>O produto cartesiano $A \times A$ (ou $A^2$) representa todos os pares ordenados onde ambos os elementos vêm do mesmo conjunto $A$.</p>
+        
+        
+
+        <h2>2. Relação Binária</h2>
+
+        <p>
+            Uma **Relação Binária** $\mathcal{R}$ de um conjunto $A$ para um conjunto $B$ é qualquer **subconjunto** do produto cartesiano $A \times B$.
+        </p>
+        
+        <h3>2.1. Definição e Representação</h3>
+        <p>
+            $$\mathcal{R}: A \to B \iff \mathcal{R} \subset A \times B$$
+        </p>
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Dados $A = \{1, 2, 3\}$ e $B = \{4, 5, 6\}$. Considere a regra "x é menor que y" ($x < y$).
+            A relação $\mathcal{R}$ é:
+            $$\mathcal{R} = \{(1, 4), (1, 5), (1, 6), (2, 4), (2, 5), (2, 6), (3, 4), (3, 5), (3, 6)\}$$
+            Cada par ordenado $(x, y)$ que satisfaz a regra é um elemento da relação $\mathcal{R}$.
+        </div>
+        
+        
+
+        <h2>3. Domínio e Imagem de uma Relação</h2>
+
+        <h3>3.1. Domínio (D)</h3>
+        <p>
+            O **Domínio** de uma relação $\mathcal{R} \subset A \times B$ é o conjunto de todos os primeiros elementos dos pares ordenados de $\mathcal{R}$.
+        </p>
+        
+        $$\text{Dom}(\mathcal{R}) = \{x \in A \mid \exists y \in B \text{ tal que } (x, y) \in \mathcal{R}\}$$
+        
+        <h3>3.2. Imagem (Im)</h3>
+        <p>
+            A **Imagem** de uma relação $\mathcal{R}$ é o conjunto de todos os segundos elementos dos pares ordenados de $\mathcal{R}$.
+        </p>
+        
+        $$\text{Im}(\mathcal{R}) = \{y \in B \mid \exists x \in A \text{ tal que } (x, y) \in \mathcal{R}\}$$
+        
+        <p>O **Contradomínio** da relação é simplesmente o conjunto $B$ completo.</p>
+
+
+        <h2>4. Propriedades de Relações em um Conjunto ($A \to A$)</h2>
+
+        <p>Quando a relação é definida de um conjunto $A$ para ele mesmo ($\mathcal{R} \subset A \times A$), ela pode ter as seguintes propriedades:</p>
+        
+        <ol>
+            <li>**Reflexiva:** Todo elemento está relacionado consigo mesmo. $(x, x) \in \mathcal{R}$ para todo $x \in A$.</li>
+            <li>**Simétrica:** Se $x$ está relacionado com $y$, então $y$ está relacionado com $x$. Se $(x, y) \in \mathcal{R}$, então $(y, x) \in \mathcal{R}$.</li>
+            <li>**Transitiva:** Se $x$ se relaciona com $y$, e $y$ se relaciona com $z$, então $x$ se relaciona com $z$. Se $(x, y) \in \mathcal{R}$ e $(y, z) \in \mathcal{R}$, então $(x, z) \in \mathcal{R}$.</li>
+            <li>**Antissimétrica:** Se $x$ está relacionado com $y$, e $y$ está relacionado com $x$, então obrigatoriamente $x = y$. Se $(x, y) \in \mathcal{R}$ e $(y, x) \in \mathcal{R}$, então $x = y$.</li>
+        </ol>
+
+        <div class="example-block">
+            <strong>Relação de Equivalência:</strong> Uma relação que é **Reflexiva**, **Simétrica** e **Transitiva** é chamada de Relação de Equivalência (ex: a relação de igualdade, $\mathcal{R} = \{ (x, y) \mid x=y \}$).
+        </div>
+
+
+        <h2>5. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos sobre o Produto Cartesiano e as propriedades das Relações.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Produto Cartesiano)</h3>
+            <p>Seja $A = \{a, b, c\}$ e $B = \{1, 2\}$. Quantos elementos possui o conjunto $B \times A$?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="C">
+                <li data-option="A">A. 5</li>
+                <li data-option="B">B. 3</li>
+                <li data-option="C">C. 6</li>
+                <li data-option="D">D. 9</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>O conjunto $A$ tem $|A|=3$ elementos. O conjunto $B$ tem $|B|=2$ elementos.</p>
+                <p>O número de elementos do produto cartesiano $B \times A$ é dado por $|B| \times |A|$.</p>
+                <p>Cálculo: $2 \times 3 = 6$ elementos.</p>
+                <p><strong>Resposta Correta: C. 6.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Propriedades de Relação)</h3>
+            <p>A relação $\mathcal{R}$ definida no conjunto dos números inteiros ($\mathbb{Z}$) por $\mathcal{R} = \{(x, y) \mid x \leq y\}$ é:</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="D">
+                <li data-option="A">A. Simétrica.</li>
+                <li data-option="B">B. Simétrica e Antissimétrica.</li>
+                <li data-option="C">C. Reflexiva, Simétrica e Transitiva.</li>
+                <li data-option="D">D. Reflexiva, Antissimétrica e Transitiva.</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Análise das propriedades para $\mathcal{R} = \{(x, y) \mid x \leq y\}$:</p>
+                <ul>
+                    <li>**Reflexiva:** $x \leq x$ é sempre verdadeiro. (OK)</li>
+                    <li>**Simétrica:** Se $x \leq y$, isso não implica que $y \leq x$. (FALSO)</li>
+                    <li>**Antissimétrica:** Se $x \leq y$ e $y \leq x$, isso só é verdade se $x = y$. (OK)</li>
+                    <li>**Transitiva:** Se $x \leq y$ e $y \leq z$, então $x \leq z$. (OK)</li>
+                </ul>
+                <p>A relação é Reflexiva, Antissimétrica e Transitiva.</p>
+                <p><strong>Resposta Correta: D. Reflexiva, Antissimétrica e Transitiva.</strong></p>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polígonos: Conceitos e Fórmulas</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Geometria Plana &gt; Polígonos
+        </div>
+
+        <h1>Polígonos: Conceitos e Propriedades</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Polígonos são figuras planas e fechadas, formadas por segmentos de reta que não se cruzam. O estudo de suas propriedades é a base da Geometria Plana.
+        </p>
+        
+        <h2>1. Definição e Elementos</h2>
+        
+        <p>
+            Um polígono é determinado por uma sequência de pontos não colineares (vértices) e pelos segmentos de reta que os unem (lados).
+        </p>
+        
+        
+        <ul>
+            <li>**Lados:** Segmentos de reta que formam o contorno.</li>
+            <li>**Vértices:** Pontos de encontro dos lados.</li>
+            <li>**Ângulos Internos:** Ângulos formados pelos lados adjacentes, dentro do polígono.</li>
+            <li>**Ângulos Externos:** Ângulos adjacentes e suplementares aos ângulos internos.</li>
+            <li>**Diagonais ($d$):** Segmentos de reta que ligam dois vértices não consecutivos.</li>
+        </ul>
+        
+        <h3>1.1. Classificação</h3>
+        <p>Polígonos são classificados pelo número de lados ($n$):</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>$n$ (Lados)</th>
+                    <th>Nome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>3</td><td>Triângulo</td></tr>
+                <tr><td>4</td><td>Quadrilátero</td></tr>
+                <tr><td>5</td><td>Pentágono</td></tr>
+                <tr><td>6</td><td>Hexágono</td></tr>
+                <tr><td>7</td><td>Heptágono</td></tr>
+                <tr><td>8</td><td>Octógono</td></tr>
+            </tbody>
+        </table>
+        
+        <p>E quanto à forma:</p>
+        <ul>
+            <li>**Convexo:** Se qualquer segmento de reta que une dois pontos internos do polígono estiver inteiramente contido dentro dele.</li>
+            <li>**Não Convexo (Côncavo):** Se existir algum segmento de reta que une dois pontos internos e que não esteja inteiramente contido no polígono.</li>
+            <li>**Regular:** Se for convexo e possuir todos os lados congruentes (equilátero) e todos os ângulos internos congruentes (equiângulo).</li>
+        </ul>
+
+        <h2>2. Propriedades e Fórmulas Essenciais</h2>
+
+        <p>Em um polígono com $n$ lados ($n \ge 3$):</p>
+
+        <h3>2.1. Número de Diagonais ($d$)</h3>
+        <p>
+            O número total de diagonais é calculado pela combinação de $n$ vértices tomados 2 a 2, menos o número de lados ($n$).
+        </p>
+        $$ d = \frac{n(n - 3)}{2} $$
+
+        <h3>2.2. Soma dos Ângulos Internos ($S_i$)</h3>
+        <p>
+            A soma dos ângulos internos de um polígono é dada pelo produto de $180^\circ$ pelo número de triângulos formados a partir de um único vértice ($n-2$).
+        </p>
+        $$ S_i = (n - 2) \cdot 180^\circ $$
+        
+        <h3>2.3. Soma dos Ângulos Externos ($S_e$)</h3>
+        <p>
+            A soma dos ângulos externos de **qualquer** polígono convexo é sempre $360^\circ$.
+        </p>
+        $$ S_e = 360^\circ $$
+
+        <h2>3. Polígonos Regulares</h2>
+
+        <p>
+            Para um polígono regular de $n$ lados, todos os ângulos internos ($a_i$) e todos os ângulos externos ($a_e$) são iguais.
+        </p>
+
+        <ul>
+            <li>**Ângulo Interno ($a_i$):**
+                $$ a_i = \frac{S_i}{n} = \frac{(n - 2) \cdot 180^\circ}{n} $$
+            </li>
+            <li>**Ângulo Externo ($a_e$):**
+                $$ a_e = \frac{S_e}{n} = \frac{360^\circ}{n} $$
+            </li>
+        </ul>
+        <div class="example-block">
+            <strong>Exemplo:</strong> Um hexágono regular ($n=6$).
+            <p>Diagonais: $d = \frac{6(6-3)}{2} = 9$ diagonais.</p>
+            <p>Soma Interna: $S_i = (6 - 2) \cdot 180^\circ = 4 \cdot 180^\circ = 720^\circ$.</p>
+            <p>Ângulo Interno: $a_i = \frac{720^\circ}{6} = 120^\circ$.</p>
+        </div>
+
+
+        <h2>4. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Soma de Ângulos)</h3>
+            <p>Se a soma dos ângulos internos de um polígono convexo é $1080^\circ$, quantos lados ele possui?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="C">
+                <li data-option="A">A. 6 lados (Hexágono)</li>
+                <li data-option="B">B. 7 lados (Heptágono)</li>
+                <li data-option="C">C. 8 lados (Octógono)</li>
+                <li data-option="D">D. 9 lados (Eneágono)</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Usamos a fórmula $S_i = (n - 2) \cdot 180^\circ$:</p>
+                $$ 1080^\circ = (n - 2) \cdot 180^\circ $$
+                $$ \frac{1080}{180} = n - 2 $$
+                $$ 6 = n - 2 \implies n = 8 $$
+                <p>O polígono possui 8 lados (Octógono).</p>
+                <p><strong>Resposta Correta: C. 8 lados (Octógono).</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Diagonais)</h3>
+            <p>Um pentágono (5 lados) tem quantas diagonais?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="A">
+                <li data-option="A">A. 5</li>
+                <li data-option="B">B. 4</li>
+                <li data-option="C">C. 6</li>
+                <li data-option="D">D. 9</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Usamos a fórmula $d = \frac{n(n - 3)}{2}$ com $n=5$:</p>
+                $$ d = \frac{5(5 - 3)}{2} = \frac{5 \cdot 2}{2} = 5 $$
+                <p><strong>Resposta Correta: A. 5.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

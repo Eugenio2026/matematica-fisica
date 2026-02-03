@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medidas de Dispersão - Variância e Desvio Padrão</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Estatística &gt; Medidas de Dispersão
+        </div>
+
+        <h1>Medidas de Dispersão</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Medidas de dispersão quantificam o grau de variação ou espalhamento dos dados em torno de uma medida de tendência central (geralmente a Média).
+        </p>
+        
+
+        <h2>1. Amplitude Total ($\text{At}$)</h2>
+        
+        <p>
+            É a medida de dispersão mais simples, representando a diferença entre o maior e o menor valor do conjunto de dados.
+        </p>
+        
+        <h3>1.1. Fórmula da Amplitude</h3>
+        <p>
+            $$ \text{At} = \text{Valor Máximo} - \text{Valor Mínimo} $$
+        </p>
+        
+        <p>
+            Embora fácil de calcular, a Amplitude não é robusta, pois depende apenas de dois valores e ignora a distribuição dos dados centrais.
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Para o conjunto $\{5, 8, 12, 15, 20\}$.
+            $$\text{At} = 20 - 5 = 15$$
+        </div>
+
+
+        <h2>2. Variância ($\sigma^2$ ou $\text{s}^2$)</h2>
+
+        <p>
+            A Variância mede a média dos quadrados das distâncias de cada valor em relação à Média ($\bar{x}$). O resultado é dado na unidade ao quadrado.
+        </p>
+        
+        <h3>2.1. Fórmula da Variância (População e Amostra)</h3>
+        
+        <table border="1" style="width:100%; text-align: center; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+                <tr>
+                    <th style="padding: 10px; background-color: var(--p); color: white;">População ($\sigma^2$)</th>
+                    <th style="padding: 10px; background-color: var(--p); color: white;">Amostra ($\text{s}^2$)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px;">
+                        $$ \sigma^2 = \frac{\sum_{i=1}^{N} (x_i - \mu)^2}{N} $$
+                    </td>
+                    <td style="padding: 10px;">
+                        $$ \text{s}^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n-1} $$
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="font-size: 0.9em; margin-top: 10px;">
+            *Nota: Para amostras, dividimos por $n-1$ (Graus de Liberdade) para obter um estimador não viciado da variância populacional.
+        </p>
+
+
+        <h2>3. Desvio Padrão ($\sigma$ ou $\text{s}$)</h2>
+
+        <p>
+            O Desvio Padrão é a raiz quadrada positiva da Variância. É a medida de dispersão mais utilizada, pois retorna à unidade de medida original dos dados.
+        </p>
+        
+        <h3>3.1. Fórmula do Desvio Padrão</h3>
+        <p>
+            $$ \sigma = \sqrt{\sigma^2} \quad \text{ou} \quad \text{s} = \sqrt{\text{s}^2} $$
+        </p>
+
+        <div class="example-block">
+            <strong>Exemplo de Cálculo (Amostra Simples):</strong> Dados: $\{2, 4, 6, 8\}$. $n=4$.
+            <ol>
+                <li><strong>Média:</strong> $\bar{x} = \frac{2+4+6+8}{4} = 5$</li>
+                <li><strong>Variância ($\text{s}^2$):</strong>
+                    $$ \text{s}^2 = \frac{(2-5)^2 + (4-5)^2 + (6-5)^2 + (8-5)^2}{4-1} $$
+                    $$ \text{s}^2 = \frac{9 + 1 + 1 + 9}{3} = \frac{20}{3} \approx 6,67 $$
+                </li>
+                <li><strong>Desvio Padrão ($\text{s}$):</strong>
+                    $$ \text{s} = \sqrt{6,67} \approx 2,58 $$
+                </li>
+            </ol>
+            <p>Isto significa que, em média, os valores estão a $2,58$ unidades de distância da média $5$.</p>
+        </div>
+
+
+        <h2>4. Coleção de Questões</h2>
+        <p>
+            Teste seus conhecimentos nas Medidas de Dispersão.
+        </p>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Interpretação)</h3>
+            <p>Se o Desvio Padrão dos salários em uma empresa é zero, o que podemos concluir sobre os salários?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="A">
+                <li data-option="A">A. Todos os salários são iguais.</li>
+                <li data-option="B">B. A média dos salários é zero.</li>
+                <li data-option="C">C. A empresa não possui outliers.</li>
+                <li data-option="D">D. A amplitude total é alta.</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>O Desvio Padrão mede a dispersão em relação à média. Se o Desvio Padrão é zero, significa que não há dispersão, ou seja, a diferença de cada valor para a média é zero. Isso só acontece se todos os valores forem iguais.</p>
+                <p><strong>Resposta Correta: A. Todos os salários são iguais.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Cálculo Rápido de Variância)</h3>
+            <p>Para o conjunto de dados $\{10, 10, 10, 10\}$, qual é o valor da Variância Populacional ($\sigma^2$)?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="D">
+                <li data-option="A">A. 10</li>
+                <li data-option="B">B. 4</li>
+                <li data-option="C">C. 1</li>
+                <li data-option="D">D. 0</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Primeiro, calcule a Média: $\mu = \frac{10+10+10+10}{4} = 10$.</p>
+                <p>Variância:</p>
+                $$ \sigma^2 = \frac{(10-10)^2 + (10-10)^2 + (10-10)^2 + (10-10)^2}{4} $$
+                $$ \sigma^2 = \frac{0 + 0 + 0 + 0}{4} = 0 $$
+                <p>Como todos os valores são iguais, não há dispersão, e a Variância (e o Desvio Padrão) é zero.</p>
+                <p><strong>Resposta Correta: D. 0.</strong></p>
+            </div>
+        </div>
+        
+        <div style="border: 1px dashed #ccc; padding: 2rem; text-align: center; margin-bottom: 2rem; margin-top: 2rem;">
+            **[Área reservada para Questões 3 em diante, que seguirão o mesmo padrão de estrutura interativa]**
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

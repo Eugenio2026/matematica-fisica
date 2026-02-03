@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrizes: Operações Fundamentais</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Matrizes &gt; Operações entre Matrizes
+        </div>
+
+        <h1>Operações Fundamentais com Matrizes</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            As matrizes podem ser manipuladas por operações matemáticas, mas com regras específicas que dependem de suas ordens (dimensões).
+        </p>
+        
+        <h2>1. Adição e Subtração</h2>
+        
+        <p>
+            A adição (ou subtração) só é possível entre matrizes que possuem a **mesma ordem** ($m \times n$). O resultado é uma nova matriz da mesma ordem, onde os elementos são somados (ou subtraídos) posição a posição.
+        </p>
+        
+        <h3>1.1. Regra</h3>
+        <p>Se $C = A + B$, então $c_{ij} = a_{ij} + b_{ij}$.</p>
+        
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Dados $A = \begin{pmatrix} 2 & 1 \\ 4 & 0 \end{pmatrix}$ e $B = \begin{pmatrix} 1 & 5 \\ 3 & 7 \end{pmatrix}$.
+            $$ A + B = \begin{pmatrix} 2+1 & 1+5 \\ 4+3 & 0+7 \end{pmatrix} = \begin{pmatrix} 3 & 6 \\ 7 & 7 \end{pmatrix} $$
+        </div>
+
+        <h2>2. Multiplicação por um Escalar</h2>
+
+        <p>
+            A multiplicação de uma matriz $A$ por um número real $k$ (chamado de escalar) resulta em uma nova matriz $B$ da mesma ordem, onde **cada elemento** de $A$ é multiplicado por $k$.
+        </p>
+        
+        <h3>2.1. Regra</h3>
+        <p>Se $B = k \cdot A$, então $b_{ij} = k \cdot a_{ij}$.</p>
+
+        <div class="example-block">
+            <strong>Exemplo:</strong> Calcule $3A$ para $A = \begin{pmatrix} 5 & 2 \\ 1 & 0 \end{pmatrix}$.
+            $$ 3A = \begin{pmatrix} 3 \cdot 5 & 3 \cdot 2 \\ 3 \cdot 1 & 3 \cdot 0 \end{pmatrix} = \begin{pmatrix} 15 & 6 \\ 3 & 0 \end{pmatrix} $$
+        </div>
+
+        <h2>3. Multiplicação de Matrizes</h2>
+
+        <p>
+            A multiplicação de matrizes é a operação mais complexa e crucial. Não é uma multiplicação elemento a elemento!
+        </p>
+        
+        <h3>3.1. Condição de Existência</h3>
+        <p>
+            O produto $A \cdot B$ só é definido se o **número de colunas de $A$** for igual ao **número de linhas de $B$**.
+            $$ A_{m \times \mathbf{p}} \cdot B_{\mathbf{p} \times n} = C_{m \times n} $$
+            
+            O número de colunas da primeira (p) deve ser igual ao número de linhas da segunda (p). A matriz resultante terá a ordem $m \times n$.
+        </p>
+        
+        <h3>3.2. Regra de Multiplicação (Linha por Coluna)</h3>
+        <p>
+            O elemento $c_{ij}$ (na linha $i$ e coluna $j$ da matriz resultante $C$) é obtido pela soma dos produtos dos elementos da **linha $i$ da matriz $A$** pelos elementos correspondentes da **coluna $j$ da matriz $B$**.
+        </p>
+        
+        $$ c_{ij} = \sum_{k=1}^{p} a_{ik} \cdot b_{kj} $$
+        
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Dados $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ ($2 \times 2$) e $B = \begin{pmatrix} 5 \\ 6 \end{pmatrix}$ ($2 \times 1$). O resultado será $C_{2 \times 1}$.
+            $$ C = A \cdot B = \begin{pmatrix} (1 \cdot 5) + (2 \cdot 6) \\ (3 \cdot 5) + (4 \cdot 6) \end{pmatrix} = \begin{pmatrix} 5 + 12 \\ 15 + 24 \end{pmatrix} = \begin{pmatrix} 17 \\ 39 \end{pmatrix} $$
+        </div>
+
+        <p>
+            **Importante:** A multiplicação de matrizes não é comutativa, ou seja, em geral, $A \cdot B \neq B \cdot A$.
+        </p>
+
+
+        <h2>4. Matriz Transposta ($A^t$)</h2>
+
+        <p>
+            A matriz **Transposta** de $A$ ($A^t$) é obtida pela troca de suas linhas por suas colunas.
+        </p>
+        
+        <h3>4.1. Regra</h3>
+        <p>Se $A$ é de ordem $m \times n$, sua transposta $A^t$ será de ordem $n \times m$.</p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Dada $A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}$ ($2 \times 3$).
+            $$ A^t = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix} \quad (3 \times 2) $$
+        </div>
+
+        <h2>5. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Adição)</h3>
+            <p>Dadas $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ e $B = \begin{pmatrix} 0 & -1 \\ 5 & 1 \end{pmatrix}$, calcule $A + B$.</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="A">
+                <li data-option="A">A. $\begin{pmatrix} 1 & 1 \\ 8 & 5 \end{pmatrix}$</li>
+                <li data-option="B">B. $\begin{pmatrix} 1 & 3 \\ 8 & 5 \end{pmatrix}$</li>
+                <li data-option="C">C. $\begin{pmatrix} 0 & -2 \\ 15 & 4 \end{pmatrix}$</li>
+                <li data-option="D">D. A soma não é possível.</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>A soma é feita elemento a elemento:</p>
+                $$ A + B = \begin{pmatrix} 1+0 & 2+(-1) \\ 3+5 & 4+1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 8 & 5 \end{pmatrix} $$
+                <p><strong>Resposta Correta: A.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Multiplicação de Matrizes)</h3>
+            <p>Se $A$ é uma matriz $3 \times 4$ e $B$ é uma matriz $4 \times 2$, qual é a ordem da matriz produto $C = A \cdot B$?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. $4 \times 3$</li>
+                <li data-option="B">B. $4 \times 4$</li>
+                <li data-option="C">C. $3 \times 2$</li>
+                <li data-option="D">D. A multiplicação não é possível.</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Para $A_{m \times \mathbf{p}} \cdot B_{\mathbf{p} \times n} = C_{m \times n}$:</p>
+                <p>Temos $A_{3 \times \mathbf{4}} \cdot B_{\mathbf{4} \times 2}$.</p>
+                <p>Como o número de colunas de A (4) é igual ao número de linhas de B (4), a multiplicação é possível. A matriz resultante $C$ terá as dimensões externas:</p>
+                $$ C_{3 \times 2} $$
+                <p><strong>Resposta Correta: C. $3 \times 2$.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

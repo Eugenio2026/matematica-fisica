@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes Múltiplas e Raízes Comuns</title>
+    
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* VARIÁVEIS CSS (Padrão do seu arquivo 'conjuntos.html') */
+        :root{
+            --p:#4a90e2; /* Cor Primária (links/títulos) */
+            --s:#f0f4f8; /* Cor Secundária (fundo) */
+            --c:#2e7d32; /* Cor Correta */
+            --e:#c62828; /* Cor Errada */
+            --t:#222; /* Cor do Texto */
+            --l:#3871c5; /* Cor do Título Principal da Seção */
+            --bc:#f0f0f0; /* Cor da Borda do Card */
+        }
+        
+        /* Estilos Base */
+        body{font-family:'Open Sans', sans-serif;margin:0;background:var(--s);color:var(--t);line-height:1.7;}
+        .container{max-width:1000px;margin:30px auto;background:#fff;padding:40px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+        
+        /* Títulos */
+        h1{text-align:center;color:var(--l);font-size:2.8em;margin-bottom:30px;padding-bottom:15px;border-bottom:3px solid var(--l);}
+        h2{color:var(--p);font-size:1.8em;margin-top:30px;margin-bottom:15px;border-left:5px solid var(--p);padding-left:15px;}
+        h3{color:#555;font-size:1.3em;margin-top:20px;margin-bottom:10px;}
+        
+        /* Parágrafos e Listas */
+        p, ul, ol {margin-bottom: 1.5rem;}
+        ul, ol {margin-left: 1.5rem;}
+        strong {font-weight: 700;}
+
+        /* Bloco de Destaque/Exemplo (Example Block) */
+        .example-block{background-color:#fffbe6;border-left:5px solid #ffcc00;padding:15px 20px;margin:20px 0;border-radius:4px;color:#555;}
+        .example-block strong{color:#e09800;}
+        
+        /* Breadcrumb */
+        .breadcrumb{font-size:0.9em;color:#777;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eee;}
+        .breadcrumb a{color:var(--p);text-decoration:none;}
+        .breadcrumb a:hover{text-decoration:underline;}
+
+        /* Botão Voltar */
+        .btn-home{display:block;width:fit-content;margin:30px auto 0;padding:10px 20px;background:#6c757d;color:#fff;text-decoration:none;border-radius:6px;text-align:center;}
+        .btn-home:hover{background:#5a6268;}
+
+        /* --- Estilos do Quiz --- */
+        .question-block {margin-bottom:40px;padding:25px;border:1px solid var(--bc);border-radius:10px;background:#f9f9f9;}
+        .question-block h3 {color: var(--l); margin-top: 0;}
+        
+        .options-list {list-style:none;padding:0;margin-top:15px;cursor:pointer;}
+        .options-list li {
+            border:1px solid #ddd;
+            padding:12px 15px;
+            margin-bottom:8px;
+            border-radius:8px;
+            transition:all 0.3s;
+            background:#fff;
+        }
+        .options-list li:not(.disabled):hover {
+            background: #eef4fb;
+            border-color: var(--p);
+            transform: translateY(-2px);
+        }
+
+        /* Feedback Visual */
+        .options-list li.disabled {cursor: default;}
+        .options-list li.correct {background: #e8f5e9; border-color: var(--c); color: var(--c); font-weight: 600;}
+        .options-list li.wrong {background: #ffebee; border-color: var(--e); color: var(--e); text-decoration: line-through;}
+        
+        /* Solução */
+        .solution {
+            border-top: 2px solid var(--l); 
+            padding-top: 20px; 
+            margin-top: 20px; 
+            display: none; 
+            color: #444; 
+            background: #fcfcfc;
+        }
+        .solution h4 {color: var(--l); margin-bottom: 10px;}
+        
+        /* Footer */
+        footer{text-align:center;padding:15px 0;font-size:0.9em;color:#777;}
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &gt; Polinômios &gt; Raízes Múltiplas e Comuns
+        </div>
+
+        <h1>Raízes Múltiplas e Raízes Comuns</h1>
+        
+        <p style="font-style: italic; color: #555;">
+            Em uma equação polinomial, uma mesma raiz pode aparecer mais de uma vez. O estudo de raízes múltiplas e raízes comuns entre polinômios facilita a fatoração e a resolução de equações complexas.
+        </p>
+        
+        <h2>1. Multiplicidade de uma Raiz</h2>
+        
+        <p>
+            Dizemos que um número $r$ é uma **raiz de multiplicidade $m$** (onde $m \ge 1$) de um polinômio $P(x)$ se $P(x)$ for divisível por $(x - r)^m$, mas não for divisível por $(x - r)^{m+1}$.
+        </p>
+        
+        <p>
+            A forma fatorada do polinômio, considerando as multiplicidades, é:
+        </p>
+        $$ P(x) = a_n (x - r_1)^{m_1} (x - r_2)^{m_2} \cdots (x - r_k)^{m_k} $$
+        
+        <p>
+            Onde a soma das multiplicidades é igual ao grau do polinômio: $m_1 + m_2 + \dots + m_k = n$.
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> O polinômio $P(x) = x^3 - 3x^2 + 3x - 1 = (x-1)^3$.
+            <p>A raiz $r=1$ possui multiplicidade $m=3$.</p>
+        </div>
+
+        <h3>1.1. Condição para Raiz Múltipla (Derivadas)</h3>
+        <p>
+            Um número $r$ é raiz de multiplicidade $m$ de $P(x)$ se, e somente se,
+        </p>
+        $$ P(r) = P'(r) = P''(r) = \dots = P^{(m-1)}(r) = 0 $$
+        $$ \text{e} \quad P^{(m)}(r) \neq 0 $$
+        
+        <p>
+            Onde $P'(x), P''(x), \dots$ são as derivadas de primeira ordem, segunda ordem, e assim por diante, de $P(x)$.
+        </p>
+
+        <h2>2. Raízes Comuns entre Polinômios</h2>
+
+        <p>
+            Uma raiz comum a dois polinômios $P(x)$ e $Q(x)$ é um valor $r$ tal que $P(r) = 0$ e $Q(r) = 0$.
+        </p>
+
+        <h3>2.1. O Máximo Divisor Comum (MDC)</h3>
+        <p>
+            As raízes comuns de dois polinômios, $P(x)$ e $Q(x)$, são as raízes do **Máximo Divisor Comum (MDC)** entre eles.
+        </p>
+        $$ \text{Raízes Comuns} = \text{Raízes do } \text{MDC}(P(x), Q(x)) $$
+        
+        <p>
+            O MDC é geralmente encontrado através do Algoritmo de Euclides para polinômios, que consiste em sucessivas divisões.
+        </p>
+        
+        <div class="example-block">
+            <strong>Exemplo:</strong> Se $\text{MDC}(P(x), Q(x)) = x - 2$, então a única raiz comum entre $P(x)$ e $Q(x)$ é $r=2$.
+        </div>
+
+        <h3>2.2. Teorema da Raiz Conjugada</h3>
+        <p>
+            Se um polinômio $P(x)$ tem **coeficientes reais** e possui uma raiz complexa $z = a + bi$ ($b \neq 0$), então seu conjugado $\bar{z} = a - bi$ também é raiz de $P(x)$.
+        </p>
+        <p>
+            *Consequência:* Todo polinômio de grau ímpar com coeficientes reais tem pelo menos uma raiz real.
+        </p>
+        
+        <h2>3. Coleção de Questões</h2>
+
+        <div class="question-block" id="q1">
+            <h3>Questão 1 (Multiplicidade)</h3>
+            <p>Qual é a multiplicidade da raiz $x=1$ no polinômio $P(x) = x^3 - 4x^2 + 5x - 2$?</p>
+            <ul class="options-list" data-question-id="q1" data-correct-option="B">
+                <li data-option="A">A. 1 (raiz simples)</li>
+                <li data-option="B">B. 2</li>
+                <li data-option="C">C. 3</li>
+                <li data-option="D">D. Não é raiz.</li>
+            </ul>
+            <div class="solution" id="solucao1">
+                <h4>Solução da Questão 1</h4>
+                <p>Usamos D'Alembert (ou Briot-Ruffini sucessivas):</p>
+                <ol>
+                    <li>$P(1) = 1 - 4 + 5 - 2 = 0$. (É raiz)</li>
+                    <li>$P'(x) = 3x^2 - 8x + 5$.
+                        $P'(1) = 3(1)^2 - 8(1) + 5 = 3 - 8 + 5 = 0$. (Multiplicidade $\ge 2$)</li>
+                    <li>$P''(x) = 6x - 8$.
+                        $P''(1) = 6(1) - 8 = -2 \neq 0$.</li>
+                </ol>
+                <p>Como $P(1)=0$ e $P'(1)=0$, mas $P''(1) \neq 0$, a multiplicidade é 2.</p>
+                <p><strong>Resposta Correta: B. 2.</strong></p>
+            </div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <h3>Questão 2 (Raiz Comum)</h3>
+            <p>Seja $P(x) = x^2 - 4$ e $Q(x) = x^2 - x - 2$. Qual é a raiz comum aos dois polinômios?</p>
+            <ul class="options-list" data-question-id="q2" data-correct-option="C">
+                <li data-option="A">A. $x = -2$</li>
+                <li data-option="B">B. $x = 4$</li>
+                <li data-option="C">C. $x = 2$</li>
+                <li data-option="D">D. $x = 1$</li>
+            </ul>
+            <div class="solution" id="solucao2">
+                <h4>Solução da Questão 2</h4>
+                <p>Encontramos as raízes de cada polinômio:</p>
+                <ul>
+                    <li>Raízes de $P(x) = x^2 - 4$: $x = 2$ e $x = -2$.</li>
+                    <li>Raízes de $Q(x) = x^2 - x - 2$: Usando a fórmula de Bhaskara ou fatorando $(x-2)(x+1)$, as raízes são $x = 2$ e $x = -1$.</li>
+                </ul>
+                <p>O valor que é raiz em ambos os polinômios é $x=2$.</p>
+                <p><strong>Resposta Correta: C. $x = 2$.</strong></p>
+            </div>
+        </div>
+        
+        <a href="index.html" class="btn-home">Voltar à Página Principal</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Matemática Descomplicada</p>
+    </footer>
+
+    <script>
+        function showSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.scrollIntoView({behavior:'smooth'});
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.options-list').forEach(list => {
+                const correct = list.dataset.correctOption;
+                const qid = list.dataset.questionId;
+                list.querySelectorAll('li').forEach(li => {
+                    li.addEventListener('click', function() {
+                        if (list.classList.contains('answered')) return; // Impede duplo clique
+                        list.classList.add('answered');
+                        list.querySelectorAll('li').forEach(x => x.classList.add('disabled'));
+                        
+                        const sel = this.dataset.option;
+                        
+                        // Revela a solução
+                        showSolution('solucao'+qid.slice(1)); 
+                        
+                        // Aplica classes de feedback visual
+                        list.querySelectorAll('li').forEach(opt => {
+                            if (opt.dataset.option === correct) opt.classList.add('correct');
+                            else if (opt.dataset.option === sel) opt.classList.add('wrong');
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
